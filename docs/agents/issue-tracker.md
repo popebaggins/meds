@@ -20,3 +20,14 @@ Create a GitHub issue.
 ## When a skill says "fetch the relevant ticket"
 
 Run `gh issue view <number> --comments`.
+
+## Wayfinding operations
+
+Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
+
+- **Map**: a single issue labelled `wayfinder:map`, holding the Destination / Notes / Decisions-so-far / Not-yet-specified / Out-of-scope body. `gh issue create --label wayfinder:map`.
+- **Child ticket**: a GitHub sub-issue of the map: `gh api --method POST repos/popebaggins/meds/issues/<map>/sub_issues -F sub_issue_id=<child-db-id>` (database id, not `#number`: `gh api repos/popebaggins/meds/issues/<n> --jq .id`). Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, assigned to the driving dev.
+- **Blocking**: native issue dependencies: `gh api --method POST repos/popebaggins/meds/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`. A ticket is unblocked when every blocker is closed. Fall back to a `Blocked by: #<n>` line in the child body if the API is unavailable.
+- **Frontier query**: list the map's open sub-issues, drop any with an open blocker or an assignee; first in map order wins.
+- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
+- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
