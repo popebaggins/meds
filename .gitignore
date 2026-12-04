@@ -11,4 +11,5 @@ app/.wrangler/
 app/db/seed.sql
 app/db/import/
 app/db/rxclass_cache/
+app/public/data-info.json
 app/scripts/__pycache__/

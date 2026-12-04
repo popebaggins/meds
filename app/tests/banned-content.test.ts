@@ -18,12 +18,14 @@ function scannedFiles(): Array<{ path: string; displayName: string }> {
   const htmlFiles = readdirSync(publicDir)
     .filter((name) => name.endsWith(".html"))
     .map((name) => ({ path: `${publicDir}${name}`, displayName: name }));
-  const appScript = [{ path: `${publicDir}app.js`, displayName: "app.js" }];
+  const scripts = readdirSync(publicDir)
+    .filter((name) => name.endsWith(".js"))
+    .map((name) => ({ path: `${publicDir}${name}`, displayName: name }));
   const apiText = sourceFiles(sourceDir).map((path) => ({
     path,
     displayName: path.slice(sourceDir.length),
   }));
-  return [...htmlFiles, ...appScript, ...apiText];
+  return [...htmlFiles, ...scripts, ...apiText];
 }
 
 describe("banned-content check", () => {

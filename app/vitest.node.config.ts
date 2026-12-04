@@ -7,6 +7,7 @@ export default defineConfig({
       "tests/fixtures.test.ts",
       "tests/condition-matching.test.ts",
       "tests/condition-fixtures.test.ts",
+      "tests/attribution.test.ts",
     ],
     environment: "node",
   },

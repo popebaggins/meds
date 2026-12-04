@@ -71,6 +71,11 @@ input {
   background: var(--drug);
 }
 
+.data-version {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .safety-banner {
   display: flex;
   align-items: center;

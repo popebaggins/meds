@@ -10,8 +10,10 @@ Usage:
 """
 
 import csv
+import datetime
 import hashlib
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -22,7 +24,8 @@ from pathlib import Path
 from condition_matching import match_condition_edges, name_key
 
 APP_DIR = Path(__file__).resolve().parents[1]
-CSV_DIR = APP_DIR.parent / "prototype" / "data-raw" / "csv"
+DATA_RAW_DIR = APP_DIR.parent / "prototype" / "data-raw"
+CSV_DIR = DATA_RAW_DIR / "csv"
 SCHEMA_PATH = APP_DIR / "db" / "schema.sql"
 SEED_PATH = APP_DIR / "db" / "seed.sql"
 IMPORT_DIR = APP_DIR / "db" / "import"
@@ -30,8 +33,25 @@ IMPORT_MANIFEST_PATH = IMPORT_DIR / "manifest.json"
 FIXTURES_PATH = APP_DIR / "tests" / "fixtures.json"
 CONDITION_FIXTURES_PATH = APP_DIR / "tests" / "condition_fixtures.json"
 RXCLASS_CACHE_DIR = APP_DIR / "db" / "rxclass_cache"
+DATA_INFO_PATH = APP_DIR / "public" / "data-info.json"
 WRITES_PER_DAY = 100_000
 RXCLASS_RATE_SECONDS = 1 / 9.5  # stay under NLM's 10 requests/second guidance
+FALLBACK_ONSIDES_RELEASE = "3.1.1"  # used only if no onsides-v*.zip archive is found
+
+
+def detect_onsides_release() -> str:
+    """Read the OnSIDES release version from the downloaded archive's name.
+
+    Rebuilding from a new OnSIDES release (just dropping its CSVs and zip
+    into prototype/data-raw/) then shows the new version automatically,
+    rather than needing a hardcoded string edited by hand each time.
+    """
+    archives = sorted(DATA_RAW_DIR.glob("onsides-v*.zip"))
+    if archives:
+        match = re.search(r"onsides-v([\d.]+)\.zip$", archives[-1].name)
+        if match:
+            return match.group(1)
+    return FALLBACK_ONSIDES_RELEASE
 
 
 def sql_text(value: str) -> str:
@@ -469,8 +489,25 @@ def main() -> None:
     write_fixtures(ingredient_map, effect_map, ingredient_effects, len(effect_ids))
     write_condition_fixtures(ingredient_map, effect_map, condition_edges)
 
-    # Summary
     total_edges = sum(len(effects) for effects in ingredient_effects.values())
+
+    # Write data-info.json: a public static asset (see wrangler.toml's
+    # [assets] directory) so the page can show the data release and build
+    # date without a Worker round trip. Date-only (not time) since the
+    # requirement is "shows when the data may be out of date", not an
+    # exact build timestamp.
+    print("Writing data-info.json...")
+    data_info = {
+        "onsides_release": detect_onsides_release(),
+        "build_date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "drugs": len(ingredient_map),
+        "effects": len(effect_ids),
+        "effect_edges": total_edges,
+        "condition_edges": len(condition_edges),
+    }
+    DATA_INFO_PATH.write_text(json.dumps(data_info, indent=2) + "\n", encoding="utf-8")
+
+    # Summary
     print()
     print(f"✓ Seed written: {len(ingredient_map)} drugs, {len(effect_ids)} effects, {total_edges} effect edges, {len(condition_edges)} condition edges")
     print(f"✓ Estimated writes: {total_writes:,} ({num_days} days on free plan)")
@@ -478,6 +515,7 @@ def main() -> None:
     print(f"  Schema: {SCHEMA_PATH}")
     print(f"  Seed (local): {SEED_PATH} ({SEED_PATH.stat().st_size / 1024 / 1024:.1f} MB)")
     print(f"  Import (staged): {IMPORT_DIR} ({num_days} day file(s), manifest at {IMPORT_MANIFEST_PATH})")
+    print(f"  Data info: {DATA_INFO_PATH}")
     print(f"  Test fixtures: {FIXTURES_PATH}, {CONDITION_FIXTURES_PATH}")
 
 
