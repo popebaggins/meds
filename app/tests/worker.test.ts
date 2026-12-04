@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import worker from "../src/index";
 import schema from "../db/schema.sql?raw";
 
-const assets = { fetch: async () => new Response("static asset") };
+const assets = { fetch: async (request: Request) => new Response(new URL(request.url).pathname) };
 const drugId = "drug:metformin";
 
 async function resetDatabase() {
@@ -32,8 +32,9 @@ async function resetDatabase() {
     env.DB.prepare("INSERT INTO node_search (id, label, type) VALUES (?, ?, 'drug')").bind(id, label),
   ));
   await env.DB.batch(Array.from({ length: 60 }, (_, index) =>
-    env.DB.prepare("INSERT INTO edges (src, dst, kind, weight, src_name) VALUES (?, ?, 'effect', ?, 'OnSIDES')")
-      .bind(drugId, `effect:${String(index + 1).padStart(2, "0")}`, index + 1),
+    env.DB.prepare(
+      "INSERT INTO edges (src, dst, kind, weight, src_name, boxed_warning) VALUES (?, ?, 'effect', ?, 'OnSIDES', ?)",
+    ).bind(drugId, `effect:${String(index + 1).padStart(2, "0")}`, index + 1, index === 59 ? 1 : 0),
   ));
 }
 
@@ -45,6 +46,14 @@ async function call(path: string, headers?: HeadersInit) {
 }
 
 beforeEach(resetDatabase);
+
+describe("static disclaimer route", () => {
+  it("serves the static disclaimer page at /disclaimer", async () => {
+    const response = await call("/disclaimer");
+    expect(response.status).toBe(200);
+    await expect(response.text()).resolves.toBe("/disclaimer.html");
+  });
+});
 
 describe("GET /api/search", () => {
   it("returns drug names by prefix and excludes effects", async () => {
@@ -81,7 +90,10 @@ describe("GET /api/search", () => {
 describe("GET /api/node/:id/neighbors", () => {
   it("returns at most fifty neighbors ordered by weight and includes a source on every edge", async () => {
     const response = await call(`/api/node/${encodeURIComponent(drugId)}/neighbors?limit=60`);
-    const body = await response.json() as { nodes: unknown[]; edges: Array<{ weight: number; src_name: string }> };
+    const body = await response.json() as {
+      nodes: unknown[];
+      edges: Array<{ weight: number; src_name: string; boxed_warning: boolean }>;
+    };
 
     expect(response.status).toBe(200);
     expect(body.nodes).toHaveLength(50);
@@ -90,6 +102,8 @@ describe("GET /api/node/:id/neighbors", () => {
       [...body.edges.map((edge) => edge.weight)].sort((a, b) => b - a),
     );
     expect(body.edges.every((edge) => edge.src_name === "OnSIDES")).toBe(true);
+    expect(body.edges.every((edge) => typeof edge.boxed_warning === "boolean")).toBe(true);
+    expect(body.edges.some((edge) => edge.boxed_warning)).toBe(true);
   });
 
   it("caps a limit above fifty", async () => {

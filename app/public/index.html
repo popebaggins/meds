@@ -15,6 +15,11 @@
         <span class="dataset-label"><span class="status-dot" aria-hidden="true"></span>OnSIDES</span>
       </header>
 
+      <aside id="first-visit-banner" class="safety-banner" role="note" hidden>
+        <p>Information only. Not medical advice. Effects shown are listed on drug labels and say nothing about how often they occur.</p>
+        <button id="dismiss-banner" type="button" aria-label="Dismiss information banner">Dismiss</button>
+      </aside>
+
       <section class="intro" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">Drug and effect graph</p>
@@ -47,7 +52,16 @@
         <p class="graph-help">Select a drug node to show or hide its effects.</p>
       </section>
 
-      <footer class="page-footer">Information only. Not medical advice.</footer>
+      <section class="effect-count" aria-live="polite" aria-atomic="true">
+        <p id="effect-count">0 effects listed on labels across opened drugs</p>
+        <p>listed on labels, not how often</p>
+        <p>Most people are not affected by most listed effects.</p>
+      </section>
+
+      <footer class="page-footer">
+        <span>Information only. Not medical advice.</span>
+        <a href="/disclaimer">Full disclaimer</a>
+      </footer>
     </main>
     <script src="/vendor/cytoscape.min.js"></script>
     <script src="/app.js" type="module"></script>

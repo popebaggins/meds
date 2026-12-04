@@ -12,7 +12,7 @@ From `app/`:
 python3 scripts/build_seed.py
 ```
 
-This writes `db/schema.sql` and the generated `db/seed.sql`. The seed contains drug nodes, effect nodes, drug-to-effect edges, and drug search rows only. The generated seed is ignored by Git.
+This writes `db/schema.sql`, the generated `db/seed.sql`, and `db/migrations/0002_boxed_warning.sql`. The seed contains drug nodes, effect nodes, drug-to-effect edges, and drug search rows. Effect edges include `boxed_warning=1` when at least one US OnSIDES label lists the effect in its `BW` (boxed-warning) section. The migration adds the column and updates only flagged edge pairs; it is intended for an already-seeded database. The generated seed is ignored by Git.
 
 ## Run locally
 
@@ -27,7 +27,10 @@ npx wrangler dev --local
 The local site is served by Wrangler. API routes:
 
 - `GET /api/search?q=metf` — drug name prefix suggestions, up to 10 results.
-- `GET /api/node/drug%3A6809/neighbors?limit=50` — effects listed for a drug, up to 50, ordered by label weight.
+- `GET /api/node/drug%3A6809/neighbors?limit=50` — effects listed for a drug, up to 50, ordered by label weight. Each edge includes a `boxed_warning` boolean.
+- `GET /disclaimer` — full information-only disclaimer.
+
+The first-visit banner is shown once per browser, can be dismissed, and is tracked in local storage. The footer disclaimer link remains available. The count is the number of distinct effects loaded across drugs opened during the current page visit; it is labelled as listed on labels, not how often.
 
 ## Test
 
@@ -39,13 +42,13 @@ npm test
 
 ## Deploy
 
-Requires an authenticated Wrangler account. Create the database once, then copy its returned `database_id` into `wrangler.toml`:
+Requires an authenticated Wrangler account. Create a new database once, then copy its returned `database_id` into `wrangler.toml`:
 
 ```sh
 npx wrangler d1 create meds-graph
 ```
 
-Build and apply the schema and sample to the remote database, then deploy the Worker and static files:
+For a **new, empty** remote database, build and apply the schema and seed, then deploy the Worker and static files:
 
 ```sh
 npm run seed:build
@@ -54,4 +57,12 @@ npx wrangler d1 execute meds-graph --remote --file=db/seed.sql
 npx wrangler deploy
 ```
 
-The generated sample is below the Cloudflare free-plan daily write allowance. Wrangler prints the D1 rows written for each command.
+For an **already seeded** database, do not apply the seed again. Build the small boxed-warning migration and apply it once, then deploy:
+
+```sh
+npm run seed:build
+npx wrangler d1 execute meds-graph --remote --file=db/migrations/0002_boxed_warning.sql
+npx wrangler deploy
+```
+
+The migration writes only rows with a US `BW` label-section match. Wrangler reports the rows written; do not rerun this non-idempotent migration after the column is added.

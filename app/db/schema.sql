@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS edges (
   dst TEXT NOT NULL REFERENCES nodes(id),
   kind TEXT NOT NULL CHECK (kind = 'effect'),
   weight INTEGER NOT NULL CHECK (weight >= 0),
-  src_name TEXT NOT NULL
+  src_name TEXT NOT NULL,
+  boxed_warning INTEGER NOT NULL DEFAULT 0 CHECK (boxed_warning IN (0, 1))
 );
 
 CREATE INDEX IF NOT EXISTS edges_src_idx ON edges(src);

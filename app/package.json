@@ -5,7 +5,7 @@
   "scripts": {
     "seed:build": "python3 scripts/build_seed.py",
     "dev": "wrangler dev --local",
-    "test": "vitest run",
+    "test": "vitest run --config vitest.config.ts && vitest run --config vitest.node.config.ts",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

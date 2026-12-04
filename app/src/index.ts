@@ -28,6 +28,7 @@ interface NeighborRow {
   kind: "effect";
   weight: number;
   src_name: string;
+  boxed_warning: number;
   neighbor_type: "effect";
   neighbor_label: string;
 }
@@ -89,7 +90,7 @@ async function handleNeighbors(request: Request, env: Env, url: URL, id: string)
   const parsedLimit = Number.parseInt(url.searchParams.get("limit") ?? "50", 10);
   const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(50, parsedLimit)) : 50;
   const result = await env.DB.prepare<NeighborRow>(`
-    SELECT e.src, e.dst, e.kind, e.weight, e.src_name,
+    SELECT e.src, e.dst, e.kind, e.weight, e.src_name, e.boxed_warning,
            n.type AS neighbor_type, n.label AS neighbor_label
     FROM edges AS e
     JOIN nodes AS n ON n.id = e.dst
@@ -104,12 +105,13 @@ async function handleNeighbors(request: Request, env: Env, url: URL, id: string)
       type: row.neighbor_type,
       label: row.neighbor_label,
     })),
-    edges: result.results.map(({ src, dst, kind, weight, src_name }) => ({
+    edges: result.results.map(({ src, dst, kind, weight, src_name, boxed_warning }) => ({
       src,
       dst,
       kind,
       weight,
       src_name,
+      boxed_warning: Boolean(boxed_warning),
     })),
   };
   return cachedJson(request, body);
@@ -137,6 +139,12 @@ export default {
     }
 
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
+    if (request.method === "GET" && url.pathname === "/disclaimer") {
+      return env.ASSETS.fetch(new Request(new URL("/disclaimer.html", request.url), {
+        method: request.method,
+        headers: request.headers,
+      }));
+    }
     return env.ASSETS.fetch(request);
   },
 };
