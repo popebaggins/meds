@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="A throwaway prototype for comparing drug and side-effect graph expansion patterns.">
+  <title>Label Graph — expansion prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Label Graph home"><span class="mark">LG</span><span>LABEL GRAPH <small>PROTOTYPE</small></span></a>
+    <div class="topbar-note"><span class="live-dot"></span>OnSIDES v3.1.1 <span class="topbar-divider">/</span> RxClass MED-RT</div>
+  </header>
+
+  <main>
+    <section class="notice" aria-label="Information notice">
+      <span class="notice-mark">i</span>
+      <p>Information only. Not medical advice. Effects shown are listed on drug labels and say nothing about how often they occur.</p>
+    </section>
+
+    <section class="workspace" aria-label="Graph comparison workspace">
+      <aside class="side-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">GRAPH EXPLORER <span>01 / 01</span></p>
+          <h1>How much is<br>useful at once?</h1>
+          <p class="intro">Compare expansion patterns on real label and condition data.</p>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <label for="drug-search">Start with a drug</label>
+          <div class="search-row">
+            <input id="drug-search" name="drug" list="drug-options" placeholder="Search ingredient names" autocomplete="off" required>
+            <datalist id="drug-options"></datalist>
+            <button type="submit" aria-label="Show selected drug">↗</button>
+          </div>
+          <p class="field-hint" id="selection-hint">Opening metformin</p>
+        </form>
+
+        <section class="controls" aria-labelledby="controls-title">
+          <div class="section-label"><h2 id="controls-title">Expansion view</h2><span>LIVE</span></div>
+          <div class="variant-list" role="group" aria-label="Expansion view">
+            <button type="button" class="variant active" data-variant="top" aria-pressed="true"><span class="variant-letter">A</span><span><strong>Top N</strong><small>Ranked by label weight</small></span></button>
+            <button type="button" class="variant" data-variant="grouped" aria-pressed="false"><span class="variant-letter">B</span><span><strong>Grouped</strong><small>Compound parents by type</small></span></button>
+            <button type="button" class="variant" data-variant="ring" aria-pressed="false"><span class="variant-letter">C</span><span><strong>Radial ring</strong><small>Neighbors around selection</small></span></button>
+          </div>
+
+          <div class="range-control">
+            <div class="range-heading"><label for="neighbor-count">Neighbors per click</label><output id="neighbor-value" for="neighbor-count">12</output></div>
+            <input id="neighbor-count" type="range" min="5" max="50" step="1" value="12">
+            <div class="range-ends"><span>5</span><span>50</span></div>
+          </div>
+
+          <div class="layout-control">
+            <label for="layout-select">Layout</label>
+            <select id="layout-select">
+              <option value="cose">Cose</option>
+              <option value="concentric">Concentric</option>
+              <option value="breadthfirst">Breadthfirst</option>
+            </select>
+          </div>
+          <p class="layout-note" id="layout-note">Cose spreads the visible graph.</p>
+        </section>
+
+        <section class="legend" aria-label="Graph legend">
+          <div class="section-label"><h2>Node key</h2></div>
+          <div class="legend-items"><span><i class="legend-dot drug-dot"></i>Drug</span><span><i class="legend-dot effect-dot"></i>Effect</span></div>
+          <p>Effects are <strong>listed on labels</strong>. The second expansion reads <strong>Drugs listed for this condition</strong>.</p>
+        </section>
+
+        <div class="panel-footer"><span>THROWAWAY STUDY</span><span id="dataset-count">Loading graph…</span></div>
+      </aside>
+
+      <section class="graph-panel" aria-label="Interactive drug and effect graph">
+        <div class="graph-toolbar">
+          <div class="graph-title"><span class="eyebrow">CURRENT VIEW</span><strong id="current-title">Metformin</strong></div>
+          <div class="hud" aria-live="polite">
+            <div><strong id="visible-nodes">1</strong><span>nodes</span></div>
+            <div><strong id="visible-edges">0</strong><span>edges</span></div>
+            <div><strong id="layout-time">—</strong><span>layout ms</span></div>
+          </div>
+        </div>
+        <div class="graph-stage">
+          <div id="cy" role="img" aria-label="Interactive graph. Select a drug to show effects listed on labels; select an effect to show drugs listed for this condition."></div>
+          <div class="canvas-help"><span class="mouse-icon">↖</span> Click a node to expand or collapse <i></i> Drag to move <i></i> Scroll to zoom</div>
+          <div id="edge-tooltip" class="edge-tooltip" role="status" hidden></div>
+          <div id="loading" class="loading-message">Loading the graph data…</div>
+          <div id="empty-state" class="empty-state" hidden></div>
+        </div>
+        <footer class="graph-footer"><span><i class="legend-dot drug-dot"></i>Drug</span><span><i class="legend-dot effect-dot"></i>Effect</span><span class="provenance-note">Hover a connection to see its source.</span></footer>
+      </section>
+    </section>
+  </main>
+  <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
