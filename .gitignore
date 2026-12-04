@@ -10,4 +10,5 @@ app/node_modules/
 app/.wrangler/
 app/db/seed.sql
 app/db/import/
+app/db/rxclass_cache/
 app/scripts/__pycache__/

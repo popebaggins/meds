@@ -10,9 +10,16 @@ Usage:
 """
 
 import csv
+import hashlib
 import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import defaultdict
 from pathlib import Path
+
+from condition_matching import match_condition_edges, name_key
 
 APP_DIR = Path(__file__).resolve().parents[1]
 CSV_DIR = APP_DIR.parent / "prototype" / "data-raw" / "csv"
@@ -21,7 +28,10 @@ SEED_PATH = APP_DIR / "db" / "seed.sql"
 IMPORT_DIR = APP_DIR / "db" / "import"
 IMPORT_MANIFEST_PATH = IMPORT_DIR / "manifest.json"
 FIXTURES_PATH = APP_DIR / "tests" / "fixtures.json"
+CONDITION_FIXTURES_PATH = APP_DIR / "tests" / "condition_fixtures.json"
+RXCLASS_CACHE_DIR = APP_DIR / "db" / "rxclass_cache"
 WRITES_PER_DAY = 100_000
+RXCLASS_RATE_SECONDS = 1 / 9.5  # stay under NLM's 10 requests/second guidance
 
 
 def sql_text(value: str) -> str:
@@ -126,6 +136,63 @@ def build_boxed_warning_pairs(ingredient_ids: set[str]) -> set[tuple[str, str]]:
         for ingredient_id in ingredients_for_label:
             pairs.add((ingredient_id, effect_id))
     return pairs
+
+
+def rxclass_may_treat_url(rxcui: str) -> str:
+    params = urllib.parse.urlencode({"rxcui": rxcui, "relaSource": "MEDRT", "relas": "may_treat"})
+    return "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?" + params
+
+
+def cached_rxclass_json(url: str, throttle: list[float]) -> dict:
+    """Fetch url as JSON, caching the response on disk indefinitely.
+
+    Network calls are throttled to RXCLASS_RATE_SECONDS apart so a cold
+    cache (the first build, or a build after a new OnSIDES release) stays
+    within NLM's rate guidance. A cached response is returned instantly.
+    """
+    RXCLASS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = RXCLASS_CACHE_DIR / (hashlib.sha256(url.encode()).hexdigest() + ".json")
+    if cache_path.exists():
+        try:
+            return json.loads(cache_path.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            pass
+
+    wait = RXCLASS_RATE_SECONDS - (time.monotonic() - throttle[0])
+    if wait > 0:
+        time.sleep(wait)
+    request = urllib.request.Request(url, headers={"User-Agent": "meds-graph-build/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            body = response.read()
+        throttle[0] = time.monotonic()
+        payload = json.loads(body.decode("utf-8"))
+        cache_path.write_bytes(body)
+        return payload
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as error:
+        throttle[0] = time.monotonic()
+        print(f"RxClass fetch failed for {url}: {error}")
+        return {}
+
+
+def fetch_may_treat_class_names(ingredient_ids: set[str]) -> dict[str, set[str]]:
+    """For each ingredient, the names of its MED-RT may_treat DISEASE classes."""
+    throttle = [0.0]
+    class_names_by_ingredient: dict[str, set[str]] = {}
+    sorted_ids = sorted(ingredient_ids)
+    for index, ingredient_id in enumerate(sorted_ids, 1):
+        payload = cached_rxclass_json(rxclass_may_treat_url(ingredient_id), throttle)
+        infos = payload.get("rxclassDrugInfoList", {}).get("rxclassDrugInfo", []) or []
+        names = set()
+        for item in infos:
+            concept = item.get("rxclassMinConceptItem") or {}
+            if concept.get("classType") == "DISEASE" and concept.get("className"):
+                names.add(concept["className"])
+        if names:
+            class_names_by_ingredient[ingredient_id] = names
+        if index % 250 == 0 or index == len(sorted_ids):
+            print(f"RxClass may_treat lookup: {index:,}/{len(sorted_ids):,} ingredients")
+    return class_names_by_ingredient
 
 
 def insert_statements(
@@ -244,6 +311,52 @@ def write_fixtures(
     FIXTURES_PATH.write_text(json.dumps(fixtures, indent=2), encoding="utf-8")
 
 
+def write_condition_fixtures(
+    ingredient_map: dict[str, str],
+    effect_map: dict[str, str],
+    condition_edges: set[tuple[str, str]],
+) -> None:
+    """Write known matched and known-gap (unmatched) condition pairs.
+
+    Looked up by name rather than hardcoded IDs, like write_fixtures. The
+    "lisinopril" / "Hypertension" pair is a real MED-RT may_treat match
+    (verified against the live RxClass API); "ondansetron" / "Nausea" is a
+    real, documented MED-RT gap (see app/README.md) that must stay absent.
+    """
+    name_to_id = {name.lower(): ing_id for ing_id, name in ingredient_map.items()}
+    id_to_effect_name = {eff_id: name for eff_id, name in effect_map.items()}
+    name_to_effect_id = {name_key(name): eff_id for eff_id, name in effect_map.items()}
+
+    def pair(drug_name: str, effect_name: str) -> dict | None:
+        ing_id = name_to_id.get(drug_name.lower())
+        eff_id = name_to_effect_id.get(name_key(effect_name))
+        if ing_id is None or eff_id is None:
+            return None
+        return {
+            "ingredient_id": ing_id,
+            "ingredient_name": drug_name,
+            "effect_id": eff_id,
+            "effect_name": id_to_effect_name[eff_id],
+        }
+
+    matched = pair("lisinopril", "Hypertension")
+    gap = pair("ondansetron", "Nausea")
+    fixtures = {
+        "matched_pairs": [p for p in [matched] if p is not None],
+        "documented_gaps": [p for p in [gap] if p is not None],
+        "metadata": {"total_condition_edges": len(condition_edges)},
+    }
+    if matched is not None:
+        assert (matched["effect_id"], matched["ingredient_id"]) in condition_edges, (
+            "expected lisinopril -> Hypertension condition edge is missing"
+        )
+    if gap is not None:
+        assert (gap["effect_id"], gap["ingredient_id"]) not in condition_edges, (
+            "ondansetron -> Nausea is a documented MED-RT gap; update app/README.md if this now matches"
+        )
+    CONDITION_FIXTURES_PATH.write_text(json.dumps(fixtures, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     print("Building full OnSIDES + RxNorm graph...")
 
@@ -303,6 +416,20 @@ def main() -> None:
                 f"{int(weight)}, {sql_text(ingredient_map[ing_id])}, {is_bw})"
             )
 
+    # Build condition edges: effect -> drug, "drugs listed for this condition",
+    # sourced from NLM RxClass MED-RT may_treat and matched to connected
+    # effects by exact normalized name (see scripts/condition_matching.py).
+    print("Fetching MED-RT may_treat classes from RxClass (cached after first run)...")
+    class_names_by_ingredient = fetch_may_treat_class_names(set(ingredient_effects.keys()))
+    connected_effect_names = {eff_id: effect_map[eff_id] for eff_id in effect_ids if eff_id in effect_map}
+    condition_edges = match_condition_edges(class_names_by_ingredient, connected_effect_names)
+    print(f"Matched {len(condition_edges)} condition edges")
+
+    condition_edge_rows = [
+        f"({sql_text(f'effect:{eff_id}')}, {sql_text(f'drug:{ing_id}')}, 'condition', 1, 'MED-RT', 0)"
+        for eff_id, ing_id in sorted(condition_edges)
+    ]
+
     # Generate insert statements
     print("Batching SQL statements...")
     node_stmts = insert_statements("nodes", "id, type, label", node_rows, 150)
@@ -310,16 +437,24 @@ def main() -> None:
     edge_stmts = insert_statements(
         "edges", "src, dst, kind, weight, src_name, boxed_warning", edge_rows, 100
     )
+    condition_edge_stmts = insert_statements(
+        "edges", "src, dst, kind, weight, src_name, boxed_warning", condition_edge_rows, 100
+    )
 
     # Write monolithic seed (for local testing; local D1 has no daily write cap)
     print("Writing seed SQL...")
-    seed_lines = [stmt for stmt, _ in node_stmts + search_stmts + edge_stmts]
+    seed_lines = [stmt for stmt, _ in node_stmts + search_stmts + edge_stmts + condition_edge_stmts]
     SEED_PATH.write_text("\n".join(seed_lines) + "\n", encoding="utf-8")
 
     # Write staged import files (for remote D1 with its 100k writes/day free-plan limit)
     print("Writing staged import files...")
     num_days, total_writes = write_staged_import(
-        [("nodes", node_stmts), ("node_search", search_stmts), ("edges", edge_stmts)]
+        [
+            ("nodes", node_stmts),
+            ("node_search", search_stmts),
+            ("edges", edge_stmts),
+            ("edges", condition_edge_stmts),
+        ]
     )
 
     bw_flagged_pairs = {
@@ -332,17 +467,18 @@ def main() -> None:
     # Write fixtures
     print("Writing test fixtures...")
     write_fixtures(ingredient_map, effect_map, ingredient_effects, len(effect_ids))
+    write_condition_fixtures(ingredient_map, effect_map, condition_edges)
 
     # Summary
     total_edges = sum(len(effects) for effects in ingredient_effects.values())
     print()
-    print(f"✓ Seed written: {len(ingredient_map)} drugs, {len(effect_ids)} effects, {total_edges} edges")
+    print(f"✓ Seed written: {len(ingredient_map)} drugs, {len(effect_ids)} effects, {total_edges} effect edges, {len(condition_edges)} condition edges")
     print(f"✓ Estimated writes: {total_writes:,} ({num_days} days on free plan)")
     print(f"✓ Boxed-warning edges: {len(bw_flagged_pairs)} of {total_edges}")
     print(f"  Schema: {SCHEMA_PATH}")
     print(f"  Seed (local): {SEED_PATH} ({SEED_PATH.stat().st_size / 1024 / 1024:.1f} MB)")
     print(f"  Import (staged): {IMPORT_DIR} ({num_days} day file(s), manifest at {IMPORT_MANIFEST_PATH})")
-    print(f"  Test fixtures: {FIXTURES_PATH}")
+    print(f"  Test fixtures: {FIXTURES_PATH}, {CONDITION_FIXTURES_PATH}")
 
 
 if __name__ == "__main__":

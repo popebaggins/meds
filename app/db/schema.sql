@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS nodes (
 CREATE TABLE IF NOT EXISTS edges (
   src TEXT NOT NULL REFERENCES nodes(id),
   dst TEXT NOT NULL REFERENCES nodes(id),
-  kind TEXT NOT NULL CHECK (kind = 'effect'),
+  kind TEXT NOT NULL CHECK (kind IN ('effect', 'condition')),
   weight INTEGER NOT NULL CHECK (weight >= 0),
   src_name TEXT NOT NULL,
   boxed_warning INTEGER NOT NULL DEFAULT 0 CHECK (boxed_warning IN (0, 1))

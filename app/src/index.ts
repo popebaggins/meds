@@ -25,11 +25,11 @@ interface SearchRow {
 interface NeighborRow {
   src: string;
   dst: string;
-  kind: "effect";
+  kind: "effect" | "condition";
   weight: number;
   src_name: string;
   boxed_warning: number;
-  neighbor_type: "effect";
+  neighbor_type: "drug" | "effect";
   neighbor_label: string;
 }
 
@@ -94,7 +94,7 @@ async function handleNeighbors(request: Request, env: Env, url: URL, id: string)
            n.type AS neighbor_type, n.label AS neighbor_label
     FROM edges AS e
     JOIN nodes AS n ON n.id = e.dst
-    WHERE e.src = ? AND e.kind = 'effect'
+    WHERE e.src = ? AND e.kind IN ('effect', 'condition')
     ORDER BY e.weight DESC, n.label COLLATE NOCASE ASC, n.id ASC
     LIMIT ?
   `).bind(id, limit).all();

@@ -5,6 +5,7 @@ import schema from "../db/schema.sql?raw";
 
 const assets = { fetch: async (request: Request) => new Response(new URL(request.url).pathname) };
 const drugId = "drug:metformin";
+const conditionEffectId = "effect:01";
 
 async function resetDatabase() {
   for (const table of ["node_search", "edges", "nodes"]) {
@@ -36,6 +37,10 @@ async function resetDatabase() {
       "INSERT INTO edges (src, dst, kind, weight, src_name, boxed_warning) VALUES (?, ?, 'effect', ?, 'OnSIDES', ?)",
     ).bind(drugId, `effect:${String(index + 1).padStart(2, "0")}`, index + 1, index === 59 ? 1 : 0),
   ));
+
+  await env.DB.prepare(
+    "INSERT INTO edges (src, dst, kind, weight, src_name, boxed_warning) VALUES (?, ?, 'condition', 1, 'MED-RT', 0)",
+  ).bind(conditionEffectId, "drug:metoprolol").run();
 }
 
 async function call(path: string, headers?: HeadersInit) {
@@ -131,5 +136,24 @@ describe("GET /api/node/:id/neighbors", () => {
     expect(response.status).toBe(200);
     expect(body.nodes).toEqual([]);
     expect(body.edges).toEqual([]);
+  });
+
+  it("returns drugs listed for a condition when the node is an effect, sourced from MED-RT", async () => {
+    const response = await call(`/api/node/${encodeURIComponent(conditionEffectId)}/neighbors`);
+    const body = await response.json() as {
+      nodes: Array<{ id: string; type: string; label: string }>;
+      edges: Array<{ src: string; dst: string; kind: string; src_name: string }>;
+    };
+
+    expect(response.status).toBe(200);
+    expect(body.nodes).toEqual([{ id: "drug:metoprolol", type: "drug", label: "metoprolol" }]);
+    expect(body.edges).toEqual([{
+      src: conditionEffectId,
+      dst: "drug:metoprolol",
+      kind: "condition",
+      weight: 1,
+      src_name: "MED-RT",
+      boxed_warning: false,
+    }]);
   });
 });
