@@ -1,18 +1,25 @@
 # Meds graph
 
-A Cloudflare Worker and static page for searching drug names and viewing effects listed on labels. The graph sample comes from `../prototype/data/graph.json`; this application does not use the prototype at runtime.
+A Cloudflare Worker and static page for searching drug names and viewing effects listed on labels. The graph is built from the full US OnSIDES v3.1.1 + RxNorm dataset in `../prototype/data-raw/csv/`; this application does not use the prototype at runtime.
 
 Unknown node IDs return HTTP 200 with empty `nodes` and `edges` arrays.
 
 ## Build data
 
-From `app/`:
+From `app/`, with the OnSIDES v3.1.1 CSVs present in `../prototype/data-raw/csv/`:
 
 ```sh
 python3 scripts/build_seed.py
 ```
 
-This writes `db/schema.sql`, the generated `db/seed.sql`, and `db/migrations/0002_boxed_warning.sql`. The seed contains drug nodes, effect nodes, drug-to-effect edges, and drug search rows. Effect edges include `boxed_warning=1` when at least one US OnSIDES label lists the effect in its `BW` (boxed-warning) section. The migration adds the column and updates only flagged edge pairs; it is intended for an already-seeded database. The generated seed is ignored by Git.
+This writes:
+
+- `db/schema.sql` — the table definitions.
+- `db/seed.sql` (gitignored) — every node and edge in one file, for local development. Drug = RxNorm ingredient, effect = MedDRA term, edge weight = count of distinct US labels mentioning that effect for that drug.
+- `db/import/day-NN.sql` + `db/import/manifest.json` (gitignored) — the same rows split into per-day batches of at most 100,000 estimated D1 writes each, for remote import under the D1 free plan's 100k writes/day limit. See "Deploy" below.
+- `tests/fixtures.json` — a few well-known drug/effect pairs and weights, independently re-derivable from the raw CSVs, checked by `tests/fixtures.test.ts` against `db/seed.sql`.
+
+Effect edges include `boxed_warning=1` when at least one US OnSIDES label lists the effect in its `BW` (boxed-warning) section.
 
 ## Run locally
 
@@ -34,7 +41,7 @@ The first-visit banner is shown once per browser, can be dismissed, and is track
 
 ## Test
 
-The Vitest Worker pool runs the real Worker against its local D1 database:
+The Vitest Worker pool runs the real Worker against its local D1 database, and a plain Node suite checks banned content and (when `db/seed.sql` has been built) the known pairs in `tests/fixtures.json` against it:
 
 ```sh
 npm test
@@ -48,21 +55,23 @@ Requires an authenticated Wrangler account. Create a new database once, then cop
 npx wrangler d1 create meds-graph
 ```
 
-For a **new, empty** remote database, build and apply the schema and seed, then deploy the Worker and static files:
+Apply the schema, then run the staged import:
 
 ```sh
 npm run seed:build
 npx wrangler d1 execute meds-graph --remote --file=db/schema.sql
-npx wrangler d1 execute meds-graph --remote --file=db/seed.sql
-npx wrangler deploy
+python3 scripts/import_staged.py
 ```
 
-For an **already seeded** database, do not apply the seed again. Build the small boxed-warning migration and apply it once, then deploy:
+`import_staged.py` applies each `db/import/day-NN.sql` batch in order via `wrangler d1 execute --remote`, tracking progress in the gitignored `db/import/.progress.json`. If the database already holds data (e.g. the earlier walking-skeleton sample), its first run clears `nodes`/`edges`/`node_search` before loading day 1, since node IDs overlap between the sample and the full dataset. Re-running the script after an interruption, or on a later UTC day if the total exceeds the D1 free plan's 100,000 writes/day, continues from the next pending day instead of re-running completed ones:
 
 ```sh
-npm run seed:build
-npx wrangler d1 execute meds-graph --remote --file=db/migrations/0002_boxed_warning.sql
-npx wrangler deploy
+python3 scripts/import_staged.py --status   # see which day is next, without running anything
+python3 scripts/import_staged.py --local    # target the local dev database instead of --remote
 ```
 
-The migration writes only rows with a US `BW` label-section match. Wrangler reports the rows written; do not rerun this non-idempotent migration after the column is added.
+Once the import is complete, deploy the Worker and static files:
+
+```sh
+npx wrangler deploy
+```

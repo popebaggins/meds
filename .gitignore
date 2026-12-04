@@ -9,4 +9,5 @@ prototype/cost/__pycache__/
 app/node_modules/
 app/.wrangler/
 app/db/seed.sql
+app/db/import/
 app/scripts/__pycache__/

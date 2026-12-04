@@ -1,0 +1,93 @@
+{
+  "sample_pairs": [
+    {
+      "ingredient_id": "1191",
+      "ingredient_name": "aspirin",
+      "effect_id": "10028813",
+      "effect_name": "Nausea",
+      "weight": 10
+    },
+    {
+      "ingredient_id": "1191",
+      "ingredient_name": "aspirin",
+      "effect_id": "10005103",
+      "effect_name": "Bleeding",
+      "weight": 10
+    },
+    {
+      "ingredient_id": "1191",
+      "ingredient_name": "aspirin",
+      "effect_id": "10018230",
+      "effect_name": "GI bleed",
+      "weight": 8
+    },
+    {
+      "ingredient_id": "5640",
+      "ingredient_name": "ibuprofen",
+      "effect_id": "10028813",
+      "effect_name": "Nausea",
+      "weight": 295
+    },
+    {
+      "ingredient_id": "5640",
+      "ingredient_name": "ibuprofen",
+      "effect_id": "10005103",
+      "effect_name": "Bleeding",
+      "weight": 289
+    },
+    {
+      "ingredient_id": "5640",
+      "ingredient_name": "ibuprofen",
+      "effect_id": "10013573",
+      "effect_name": "Dizziness",
+      "weight": 283
+    },
+    {
+      "ingredient_id": "29046",
+      "ingredient_name": "lisinopril",
+      "effect_id": "10002424",
+      "effect_name": "Angioedema",
+      "weight": 355
+    },
+    {
+      "ingredient_id": "29046",
+      "ingredient_name": "lisinopril",
+      "effect_id": "10021097",
+      "effect_name": "Hypotension",
+      "weight": 355
+    },
+    {
+      "ingredient_id": "29046",
+      "ingredient_name": "lisinopril",
+      "effect_id": "10037844",
+      "effect_name": "Rash",
+      "weight": 354
+    },
+    {
+      "ingredient_id": "6809",
+      "ingredient_name": "metformin",
+      "effect_id": "10012727",
+      "effect_name": "Diarrhea",
+      "weight": 344
+    },
+    {
+      "ingredient_id": "6809",
+      "ingredient_name": "metformin",
+      "effect_id": "10028813",
+      "effect_name": "Nausea",
+      "weight": 336
+    },
+    {
+      "ingredient_id": "6809",
+      "ingredient_name": "metformin",
+      "effect_id": "10019211",
+      "effect_name": "Headache",
+      "weight": 316
+    }
+  ],
+  "metadata": {
+    "total_ingredients": 1866,
+    "total_effects": 3620,
+    "total_edges": 46938
+  }
+}
