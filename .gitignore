@@ -1,2 +1,8 @@
 prototype/data-raw/
 prototype/data/cache/
+prototype/cost/node_modules/
+prototype/cost/.wrangler/
+prototype/cost/cache/
+prototype/cost/meds.sqlite
+prototype/cost/meds-import.sql
+prototype/cost/__pycache__/

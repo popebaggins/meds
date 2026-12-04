@@ -1,0 +1,5907 @@
+{
+  "base_url": "http://127.0.0.1:8799",
+  "created_at": "2026-12-04T01:24:35.946Z",
+  "heaviest_definition": "top 20 by sum of incident edge weights, then degree",
+  "random_seed": 31012026,
+  "node_count": 4929,
+  "heavy_nodes": [
+    {
+      "path": "/api/node/drug%3A187832/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 27.692,
+      "response_bytes": 8211,
+      "response_gzip_bytes": 1059,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 992,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:187832",
+        "type": "drug",
+        "label": "pregabalin",
+        "incident_weight": 70435,
+        "degree": 330
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A25480/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 5.041,
+      "response_bytes": 8119,
+      "response_gzip_bytes": 1216,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 323,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:25480",
+        "type": "drug",
+        "label": "gabapentin",
+        "incident_weight": 24607,
+        "degree": 107
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A38404/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.609,
+      "response_bytes": 8046,
+      "response_gzip_bytes": 1105,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 632,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:38404",
+        "type": "drug",
+        "label": "topiramate",
+        "incident_weight": 20566,
+        "degree": 210
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A140587/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.498,
+      "response_bytes": 8209,
+      "response_gzip_bytes": 1174,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 476,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:140587",
+        "type": "drug",
+        "label": "celecoxib",
+        "incident_weight": 20407,
+        "degree": 158
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10028813/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 6.106,
+      "response_bytes": 7779,
+      "response_gzip_bytes": 1243,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 2
+        },
+        "duration": 2,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 2321,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10028813",
+        "type": "effect",
+        "label": "Nausea",
+        "incident_weight": 17985,
+        "degree": 773
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A2551/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.939,
+      "response_bytes": 8130,
+      "response_gzip_bytes": 1151,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 399,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:2551",
+        "type": "drug",
+        "label": "ciprofloxacin",
+        "incident_weight": 16810,
+        "degree": 133
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A5487/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.849,
+      "response_bytes": 8151,
+      "response_gzip_bytes": 1308,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 767,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:5487",
+        "type": "drug",
+        "label": "hydrochlorothiazide",
+        "incident_weight": 16511,
+        "degree": 255
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10019211/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 5.031,
+      "response_bytes": 7809,
+      "response_gzip_bytes": 1266,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 2120,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10019211",
+        "type": "effect",
+        "label": "Headache",
+        "incident_weight": 15580,
+        "degree": 706
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10012727/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.765,
+      "response_bytes": 7766,
+      "response_gzip_bytes": 1226,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 2
+        },
+        "duration": 2,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 1916,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10012727",
+        "type": "effect",
+        "label": "Diarrhea",
+        "incident_weight": 15365,
+        "degree": 638
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10013573/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.426,
+      "response_bytes": 7784,
+      "response_gzip_bytes": 1255,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 1669,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10013573",
+        "type": "effect",
+        "label": "Dizziness",
+        "incident_weight": 15319,
+        "degree": 556
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10020751/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.474,
+      "response_bytes": 7772,
+      "response_gzip_bytes": 1263,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 1703,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10020751",
+        "type": "effect",
+        "label": "Hypersensitivity",
+        "incident_weight": 14485,
+        "degree": 567
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10042033/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.498,
+      "response_bytes": 7768,
+      "response_gzip_bytes": 1253,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 1048,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10042033",
+        "type": "effect",
+        "label": "Stevens-Johnson syndrome",
+        "incident_weight": 14337,
+        "degree": 349
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A51272/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.097,
+      "response_bytes": 8107,
+      "response_gzip_bytes": 1109,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 419,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:51272",
+        "type": "drug",
+        "label": "quetiapine",
+        "incident_weight": 13910,
+        "degree": 139
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A61381/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.923,
+      "response_bytes": 8094,
+      "response_gzip_bytes": 1114,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 509,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:61381",
+        "type": "drug",
+        "label": "olanzapine",
+        "incident_weight": 11949,
+        "degree": 169
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A10689/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.143,
+      "response_bytes": 8144,
+      "response_gzip_bytes": 1150,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 386,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:10689",
+        "type": "drug",
+        "label": "tramadol",
+        "incident_weight": 11919,
+        "degree": 128
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A28439/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.891,
+      "response_bytes": 8125,
+      "response_gzip_bytes": 1062,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 425,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:28439",
+        "type": "drug",
+        "label": "lamotrigine",
+        "incident_weight": 11597,
+        "degree": 141
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10047700/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.739,
+      "response_bytes": 7801,
+      "response_gzip_bytes": 1279,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 1619,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "effect:10047700",
+        "type": "effect",
+        "label": "Vomiting",
+        "incident_weight": 11420,
+        "degree": 539
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A4493/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.924,
+      "response_bytes": 8047,
+      "response_gzip_bytes": 1151,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 507,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:4493",
+        "type": "drug",
+        "label": "fluoxetine",
+        "incident_weight": 11211,
+        "degree": 169
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A40254/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.901,
+      "response_bytes": 8108,
+      "response_gzip_bytes": 1142,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 386,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:40254",
+        "type": "drug",
+        "label": "valproate",
+        "incident_weight": 11141,
+        "degree": 128
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A29046/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.215,
+      "response_bytes": 8162,
+      "response_gzip_bytes": 1253,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 293,
+        "rows_written": 0
+      },
+      "node": {
+        "id": "drug:29046",
+        "type": "drug",
+        "label": "lisinopril",
+        "incident_weight": 11061,
+        "degree": 97
+      },
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    }
+  ],
+  "random_nodes": [
+    {
+      "path": "/api/node/drug%3A1191/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.725,
+      "response_bytes": 8071,
+      "response_gzip_bytes": 1205,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 281,
+        "rows_written": 0
+      },
+      "id": "drug:1191",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10047908/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.823,
+      "response_bytes": 717,
+      "response_gzip_bytes": 328,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10047908",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10023477/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.192,
+      "response_bytes": 415,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10023477",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A42355/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.088,
+      "response_bytes": 7887,
+      "response_gzip_bytes": 1107,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 150,
+        "rows_written": 0
+      },
+      "id": "drug:42355",
+      "returned_neighbors": 49,
+      "returned_edges": 49
+    },
+    {
+      "path": "/api/node/effect%3A10002500/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.067,
+      "response_bytes": 1172,
+      "response_gzip_bytes": 397,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 19,
+        "rows_written": 0
+      },
+      "id": "effect:10002500",
+      "returned_neighbors": 6,
+      "returned_edges": 6
+    },
+    {
+      "path": "/api/node/effect%3A10017936/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.712,
+      "response_bytes": 3130,
+      "response_gzip_bytes": 671,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 58,
+        "rows_written": 0
+      },
+      "id": "effect:10017936",
+      "returned_neighbors": 19,
+      "returned_edges": 19
+    },
+    {
+      "path": "/api/node/effect%3A10087403/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.748,
+      "response_bytes": 412,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10087403",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A2539031/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.857,
+      "response_bytes": 2627,
+      "response_gzip_bytes": 536,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 46,
+        "rows_written": 0
+      },
+      "id": "drug:2539031",
+      "returned_neighbors": 15,
+      "returned_edges": 15
+    },
+    {
+      "path": "/api/node/effect%3A10015993/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.559,
+      "response_bytes": 433,
+      "response_gzip_bytes": 288,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10015993",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10043248/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.533,
+      "response_bytes": 2261,
+      "response_gzip_bytes": 558,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 40,
+        "rows_written": 0
+      },
+      "id": "effect:10043248",
+      "returned_neighbors": 13,
+      "returned_edges": 13
+    },
+    {
+      "path": "/api/node/effect%3A10012199/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.909,
+      "response_bytes": 425,
+      "response_gzip_bytes": 280,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10012199",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10022686/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.189,
+      "response_bytes": 417,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10022686",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10040233/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.912,
+      "response_bytes": 711,
+      "response_gzip_bytes": 328,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10040233",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10042266/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.808,
+      "response_bytes": 570,
+      "response_gzip_bytes": 309,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10042266",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10063761/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.977,
+      "response_bytes": 1025,
+      "response_gzip_bytes": 364,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "id": "effect:10063761",
+      "returned_neighbors": 5,
+      "returned_edges": 5
+    },
+    {
+      "path": "/api/node/effect%3A10040849/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.143,
+      "response_bytes": 567,
+      "response_gzip_bytes": 304,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10040849",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A272/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.637,
+      "response_bytes": 1213,
+      "response_gzip_bytes": 424,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 20,
+        "rows_written": 0
+      },
+      "id": "drug:272",
+      "returned_neighbors": 6,
+      "returned_edges": 6
+    },
+    {
+      "path": "/api/node/effect%3A10044067/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.943,
+      "response_bytes": 2799,
+      "response_gzip_bytes": 623,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 53,
+        "rows_written": 0
+      },
+      "id": "effect:10044067",
+      "returned_neighbors": 17,
+      "returned_edges": 17
+    },
+    {
+      "path": "/api/node/effect%3A10043118/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.813,
+      "response_bytes": 3127,
+      "response_gzip_bytes": 667,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 59,
+        "rows_written": 0
+      },
+      "id": "effect:10043118",
+      "returned_neighbors": 19,
+      "returned_edges": 19
+    },
+    {
+      "path": "/api/node/effect%3A10031282/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.901,
+      "response_bytes": 3699,
+      "response_gzip_bytes": 739,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 71,
+        "rows_written": 0
+      },
+      "id": "effect:10031282",
+      "returned_neighbors": 23,
+      "returned_edges": 23
+    },
+    {
+      "path": "/api/node/drug%3A1828/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.814,
+      "response_bytes": 2462,
+      "response_gzip_bytes": 567,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 44,
+        "rows_written": 0
+      },
+      "id": "drug:1828",
+      "returned_neighbors": 14,
+      "returned_edges": 14
+    },
+    {
+      "path": "/api/node/drug%3A2058849/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.25,
+      "response_bytes": 5694,
+      "response_gzip_bytes": 893,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 103,
+        "rows_written": 0
+      },
+      "id": "drug:2058849",
+      "returned_neighbors": 34,
+      "returned_edges": 34
+    },
+    {
+      "path": "/api/node/drug%3A20492/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.726,
+      "response_bytes": 6321,
+      "response_gzip_bytes": 984,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 119,
+        "rows_written": 0
+      },
+      "id": "drug:20492",
+      "returned_neighbors": 39,
+      "returned_edges": 39
+    },
+    {
+      "path": "/api/node/effect%3A10022862/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.779,
+      "response_bytes": 441,
+      "response_gzip_bytes": 294,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10022862",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A59763/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.863,
+      "response_bytes": 3887,
+      "response_gzip_bytes": 721,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 70,
+        "rows_written": 0
+      },
+      "id": "drug:59763",
+      "returned_neighbors": 23,
+      "returned_edges": 23
+    },
+    {
+      "path": "/api/node/drug%3A480167/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.952,
+      "response_bytes": 6806,
+      "response_gzip_bytes": 1018,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 124,
+        "rows_written": 0
+      },
+      "id": "drug:480167",
+      "returned_neighbors": 41,
+      "returned_edges": 41
+    },
+    {
+      "path": "/api/node/effect%3A10006582/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.06,
+      "response_bytes": 709,
+      "response_gzip_bytes": 319,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10006582",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10071211/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.608,
+      "response_bytes": 413,
+      "response_gzip_bytes": 272,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10071211",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10040752/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.598,
+      "response_bytes": 1173,
+      "response_gzip_bytes": 397,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 19,
+        "rows_written": 0
+      },
+      "id": "effect:10040752",
+      "returned_neighbors": 6,
+      "returned_edges": 6
+    },
+    {
+      "path": "/api/node/drug%3A2288236/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.774,
+      "response_bytes": 4969,
+      "response_gzip_bytes": 844,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 88,
+        "rows_written": 0
+      },
+      "id": "drug:2288236",
+      "returned_neighbors": 29,
+      "returned_edges": 29
+    },
+    {
+      "path": "/api/node/effect%3A10022524/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.958,
+      "response_bytes": 420,
+      "response_gzip_bytes": 274,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10022524",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A32968/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.029,
+      "response_bytes": 8098,
+      "response_gzip_bytes": 1181,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 214,
+        "rows_written": 0
+      },
+      "id": "drug:32968",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A6066/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.766,
+      "response_bytes": 421,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 6,
+        "rows_written": 0
+      },
+      "id": "drug:6066",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10059048/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.794,
+      "response_bytes": 415,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10059048",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A42588/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.811,
+      "response_bytes": 914,
+      "response_gzip_bytes": 350,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 13,
+        "rows_written": 0
+      },
+      "id": "drug:42588",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/drug%3A1665509/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.644,
+      "response_bytes": 3590,
+      "response_gzip_bytes": 650,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 64,
+        "rows_written": 0
+      },
+      "id": "drug:1665509",
+      "returned_neighbors": 21,
+      "returned_edges": 21
+    },
+    {
+      "path": "/api/node/effect%3A10018706/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.621,
+      "response_bytes": 3300,
+      "response_gzip_bytes": 658,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 61,
+        "rows_written": 0
+      },
+      "id": "effect:10018706",
+      "returned_neighbors": 20,
+      "returned_edges": 20
+    },
+    {
+      "path": "/api/node/effect%3A10003036/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.671,
+      "response_bytes": 1314,
+      "response_gzip_bytes": 413,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 22,
+        "rows_written": 0
+      },
+      "id": "effect:10003036",
+      "returned_neighbors": 7,
+      "returned_edges": 7
+    },
+    {
+      "path": "/api/node/drug%3A877510/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.501,
+      "response_bytes": 6027,
+      "response_gzip_bytes": 880,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 109,
+        "rows_written": 0
+      },
+      "id": "drug:877510",
+      "returned_neighbors": 36,
+      "returned_edges": 36
+    },
+    {
+      "path": "/api/node/effect%3A10005326/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.93,
+      "response_bytes": 421,
+      "response_gzip_bytes": 279,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10005326",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10030294/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.651,
+      "response_bytes": 1337,
+      "response_gzip_bytes": 428,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 22,
+        "rows_written": 0
+      },
+      "id": "effect:10030294",
+      "returned_neighbors": 7,
+      "returned_edges": 7
+    },
+    {
+      "path": "/api/node/effect%3A10003668/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.997,
+      "response_bytes": 717,
+      "response_gzip_bytes": 324,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10003668",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10043890/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.87,
+      "response_bytes": 1454,
+      "response_gzip_bytes": 438,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 25,
+        "rows_written": 0
+      },
+      "id": "effect:10043890",
+      "returned_neighbors": 8,
+      "returned_edges": 8
+    },
+    {
+      "path": "/api/node/effect%3A10017367/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.809,
+      "response_bytes": 717,
+      "response_gzip_bytes": 329,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10017367",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10025650/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.136,
+      "response_bytes": 557,
+      "response_gzip_bytes": 298,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10025650",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10063557/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.639,
+      "response_bytes": 414,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10063557",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10071215/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.534,
+      "response_bytes": 1465,
+      "response_gzip_bytes": 437,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 25,
+        "rows_written": 0
+      },
+      "id": "effect:10071215",
+      "returned_neighbors": 8,
+      "returned_edges": 8
+    },
+    {
+      "path": "/api/node/effect%3A10019068/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.633,
+      "response_bytes": 419,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10019068",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A33910/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.718,
+      "response_bytes": 3169,
+      "response_gzip_bytes": 598,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 59,
+        "rows_written": 0
+      },
+      "id": "drug:33910",
+      "returned_neighbors": 19,
+      "returned_edges": 19
+    },
+    {
+      "path": "/api/node/effect%3A10029290/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.41,
+      "response_bytes": 416,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10029290",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10034754/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.63,
+      "response_bytes": 3714,
+      "response_gzip_bytes": 723,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 70,
+        "rows_written": 0
+      },
+      "id": "effect:10034754",
+      "returned_neighbors": 23,
+      "returned_edges": 23
+    },
+    {
+      "path": "/api/node/effect%3A10042034/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.591,
+      "response_bytes": 419,
+      "response_gzip_bytes": 278,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10042034",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10018767/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.861,
+      "response_bytes": 2969,
+      "response_gzip_bytes": 657,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 56,
+        "rows_written": 0
+      },
+      "id": "effect:10018767",
+      "returned_neighbors": 18,
+      "returned_edges": 18
+    },
+    {
+      "path": "/api/node/drug%3A2282307/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.552,
+      "response_bytes": 760,
+      "response_gzip_bytes": 318,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "drug:2282307",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10019663/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.597,
+      "response_bytes": 4735,
+      "response_gzip_bytes": 830,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 91,
+        "rows_written": 0
+      },
+      "id": "effect:10019663",
+      "returned_neighbors": 30,
+      "returned_edges": 30
+    },
+    {
+      "path": "/api/node/effect%3A10025541/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.577,
+      "response_bytes": 562,
+      "response_gzip_bytes": 305,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10025541",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10000147/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.476,
+      "response_bytes": 415,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10000147",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10006095/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.611,
+      "response_bytes": 720,
+      "response_gzip_bytes": 331,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10006095",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10040868/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.099,
+      "response_bytes": 568,
+      "response_gzip_bytes": 307,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10040868",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A23066/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.841,
+      "response_bytes": 8070,
+      "response_gzip_bytes": 1059,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 232,
+        "rows_written": 0
+      },
+      "id": "drug:23066",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A22396/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.717,
+      "response_bytes": 8186,
+      "response_gzip_bytes": 1204,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 182,
+        "rows_written": 0
+      },
+      "id": "drug:22396",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10000520/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.218,
+      "response_bytes": 721,
+      "response_gzip_bytes": 320,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10000520",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10064454/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.668,
+      "response_bytes": 414,
+      "response_gzip_bytes": 274,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10064454",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A1727455/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.328,
+      "response_bytes": 5458,
+      "response_gzip_bytes": 819,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 100,
+        "rows_written": 0
+      },
+      "id": "drug:1727455",
+      "returned_neighbors": 33,
+      "returned_edges": 33
+    },
+    {
+      "path": "/api/node/effect%3A10040070/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.032,
+      "response_bytes": 870,
+      "response_gzip_bytes": 348,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 13,
+        "rows_written": 0
+      },
+      "id": "effect:10040070",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/drug%3A683/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.318,
+      "response_bytes": 2410,
+      "response_gzip_bytes": 505,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 43,
+        "rows_written": 0
+      },
+      "id": "drug:683",
+      "returned_neighbors": 14,
+      "returned_edges": 14
+    },
+    {
+      "path": "/api/node/effect%3A10046707/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.7,
+      "response_bytes": 564,
+      "response_gzip_bytes": 306,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10046707",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10061408/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.571,
+      "response_bytes": 419,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10061408",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10027172/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.734,
+      "response_bytes": 572,
+      "response_gzip_bytes": 312,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10027172",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A275891/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.722,
+      "response_bytes": 6733,
+      "response_gzip_bytes": 1023,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 126,
+        "rows_written": 0
+      },
+      "id": "drug:275891",
+      "returned_neighbors": 41,
+      "returned_edges": 41
+    },
+    {
+      "path": "/api/node/effect%3A10057979/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.531,
+      "response_bytes": 418,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10057979",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10014695/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.715,
+      "response_bytes": 421,
+      "response_gzip_bytes": 278,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10014695",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A9947/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.683,
+      "response_bytes": 5832,
+      "response_gzip_bytes": 957,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 110,
+        "rows_written": 0
+      },
+      "id": "drug:9947",
+      "returned_neighbors": 36,
+      "returned_edges": 36
+    },
+    {
+      "path": "/api/node/effect%3A10012373/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.543,
+      "response_bytes": 571,
+      "response_gzip_bytes": 300,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10012373",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A2049846/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.014,
+      "response_bytes": 4182,
+      "response_gzip_bytes": 745,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 77,
+        "rows_written": 0
+      },
+      "id": "drug:2049846",
+      "returned_neighbors": 25,
+      "returned_edges": 25
+    },
+    {
+      "path": "/api/node/drug%3A343048/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.488,
+      "response_bytes": 3498,
+      "response_gzip_bytes": 626,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 64,
+        "rows_written": 0
+      },
+      "id": "drug:343048",
+      "returned_neighbors": 21,
+      "returned_edges": 21
+    },
+    {
+      "path": "/api/node/effect%3A10060793/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.094,
+      "response_bytes": 1333,
+      "response_gzip_bytes": 424,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 22,
+        "rows_written": 0
+      },
+      "id": "effect:10060793",
+      "returned_neighbors": 7,
+      "returned_edges": 7
+    },
+    {
+      "path": "/api/node/effect%3A10021804/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.69,
+      "response_bytes": 418,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10021804",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10053944/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.662,
+      "response_bytes": 562,
+      "response_gzip_bytes": 301,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10053944",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10064900/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.61,
+      "response_bytes": 414,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10064900",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A283742/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.95,
+      "response_bytes": 8236,
+      "response_gzip_bytes": 1244,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 308,
+        "rows_written": 0
+      },
+      "id": "drug:283742",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10089955/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.627,
+      "response_bytes": 420,
+      "response_gzip_bytes": 277,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10089955",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A1092437/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.83,
+      "response_bytes": 3259,
+      "response_gzip_bytes": 600,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 58,
+        "rows_written": 0
+      },
+      "id": "drug:1092437",
+      "returned_neighbors": 19,
+      "returned_edges": 19
+    },
+    {
+      "path": "/api/node/effect%3A10013457/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.454,
+      "response_bytes": 420,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10013457",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10022000/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.95,
+      "response_bytes": 7781,
+      "response_gzip_bytes": 1249,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 334,
+        "rows_written": 0
+      },
+      "id": "effect:10022000",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A29365/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.28,
+      "response_bytes": 5385,
+      "response_gzip_bytes": 916,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 101,
+        "rows_written": 0
+      },
+      "id": "drug:29365",
+      "returned_neighbors": 32,
+      "returned_edges": 33
+    },
+    {
+      "path": "/api/node/effect%3A10034539/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.677,
+      "response_bytes": 415,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10034539",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10038695/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.715,
+      "response_bytes": 1909,
+      "response_gzip_bytes": 482,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 34,
+        "rows_written": 0
+      },
+      "id": "effect:10038695",
+      "returned_neighbors": 11,
+      "returned_edges": 11
+    },
+    {
+      "path": "/api/node/effect%3A10078262/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.604,
+      "response_bytes": 419,
+      "response_gzip_bytes": 274,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10078262",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10055646/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.535,
+      "response_bytes": 719,
+      "response_gzip_bytes": 324,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10055646",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10014005/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.393,
+      "response_bytes": 416,
+      "response_gzip_bytes": 274,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10014005",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10081991/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.556,
+      "response_bytes": 1023,
+      "response_gzip_bytes": 374,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "id": "effect:10081991",
+      "returned_neighbors": 5,
+      "returned_edges": 5
+    },
+    {
+      "path": "/api/node/drug%3A6672/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.905,
+      "response_bytes": 3965,
+      "response_gzip_bytes": 709,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 73,
+        "rows_written": 0
+      },
+      "id": "drug:6672",
+      "returned_neighbors": 24,
+      "returned_edges": 24
+    },
+    {
+      "path": "/api/node/effect%3A10053840/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.689,
+      "response_bytes": 421,
+      "response_gzip_bytes": 278,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10053840",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10051359/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.493,
+      "response_bytes": 422,
+      "response_gzip_bytes": 282,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10051359",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10062459/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.151,
+      "response_bytes": 413,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10062459",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10021184/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.67,
+      "response_bytes": 418,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10021184",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A10368/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.818,
+      "response_bytes": 3067,
+      "response_gzip_bytes": 603,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 56,
+        "rows_written": 0
+      },
+      "id": "drug:10368",
+      "returned_neighbors": 18,
+      "returned_edges": 18
+    },
+    {
+      "path": "/api/node/drug%3A7839/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.761,
+      "response_bytes": 589,
+      "response_gzip_bytes": 315,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "drug:7839",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10025263/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.934,
+      "response_bytes": 1018,
+      "response_gzip_bytes": 370,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "id": "effect:10025263",
+      "returned_neighbors": 5,
+      "returned_edges": 5
+    },
+    {
+      "path": "/api/node/effect%3A10048903/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.492,
+      "response_bytes": 562,
+      "response_gzip_bytes": 305,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10048903",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A6033/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.594,
+      "response_bytes": 3251,
+      "response_gzip_bytes": 641,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 58,
+        "rows_written": 0
+      },
+      "id": "drug:6033",
+      "returned_neighbors": 19,
+      "returned_edges": 19
+    },
+    {
+      "path": "/api/node/effect%3A10001852/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.461,
+      "response_bytes": 416,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10001852",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10047484/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.809,
+      "response_bytes": 417,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10047484",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10024461/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.649,
+      "response_bytes": 412,
+      "response_gzip_bytes": 271,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10024461",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10040560/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.84,
+      "response_bytes": 1333,
+      "response_gzip_bytes": 450,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 23,
+        "rows_written": 0
+      },
+      "id": "effect:10040560",
+      "returned_neighbors": 7,
+      "returned_edges": 7
+    },
+    {
+      "path": "/api/node/effect%3A10003899/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.759,
+      "response_bytes": 876,
+      "response_gzip_bytes": 356,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 13,
+        "rows_written": 0
+      },
+      "id": "effect:10003899",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/effect%3A10060493/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.745,
+      "response_bytes": 1023,
+      "response_gzip_bytes": 359,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "id": "effect:10060493",
+      "returned_neighbors": 5,
+      "returned_edges": 5
+    },
+    {
+      "path": "/api/node/drug%3A6468/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 4.451,
+      "response_bytes": 2852,
+      "response_gzip_bytes": 607,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 53,
+        "rows_written": 0
+      },
+      "id": "drug:6468",
+      "returned_neighbors": 16,
+      "returned_edges": 17
+    },
+    {
+      "path": "/api/node/effect%3A10008792/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.023,
+      "response_bytes": 565,
+      "response_gzip_bytes": 321,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 8,
+        "rows_written": 0
+      },
+      "id": "effect:10008792",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10042673/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.678,
+      "response_bytes": 1161,
+      "response_gzip_bytes": 389,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 19,
+        "rows_written": 0
+      },
+      "id": "effect:10042673",
+      "returned_neighbors": 6,
+      "returned_edges": 6
+    },
+    {
+      "path": "/api/node/drug%3A8700/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.503,
+      "response_bytes": 1680,
+      "response_gzip_bytes": 475,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 29,
+        "rows_written": 0
+      },
+      "id": "drug:8700",
+      "returned_neighbors": 9,
+      "returned_edges": 9
+    },
+    {
+      "path": "/api/node/effect%3A10037912/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.545,
+      "response_bytes": 3261,
+      "response_gzip_bytes": 659,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 61,
+        "rows_written": 0
+      },
+      "id": "effect:10037912",
+      "returned_neighbors": 20,
+      "returned_edges": 20
+    },
+    {
+      "path": "/api/node/effect%3A10066480/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.636,
+      "response_bytes": 418,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10066480",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10052268/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.798,
+      "response_bytes": 865,
+      "response_gzip_bytes": 348,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 13,
+        "rows_written": 0
+      },
+      "id": "effect:10052268",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/drug%3A20610/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.674,
+      "response_bytes": 2582,
+      "response_gzip_bytes": 566,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 47,
+        "rows_written": 0
+      },
+      "id": "drug:20610",
+      "returned_neighbors": 15,
+      "returned_edges": 15
+    },
+    {
+      "path": "/api/node/drug%3A852810/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.6,
+      "response_bytes": 581,
+      "response_gzip_bytes": 312,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "drug:852810",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A2541/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.696,
+      "response_bytes": 2337,
+      "response_gzip_bytes": 569,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 41,
+        "rows_written": 0
+      },
+      "id": "drug:2541",
+      "returned_neighbors": 13,
+      "returned_edges": 13
+    },
+    {
+      "path": "/api/node/effect%3A10023437/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.375,
+      "response_bytes": 564,
+      "response_gzip_bytes": 306,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10023437",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10019409/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.834,
+      "response_bytes": 440,
+      "response_gzip_bytes": 291,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10019409",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10020741/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.701,
+      "response_bytes": 2653,
+      "response_gzip_bytes": 590,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 49,
+        "rows_written": 0
+      },
+      "id": "effect:10020741",
+      "returned_neighbors": 16,
+      "returned_edges": 16
+    },
+    {
+      "path": "/api/node/effect%3A10044565/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.405,
+      "response_bytes": 7773,
+      "response_gzip_bytes": 1240,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 338,
+        "rows_written": 0
+      },
+      "id": "effect:10044565",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A6146/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.571,
+      "response_bytes": 415,
+      "response_gzip_bytes": 271,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "drug:6146",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10050014/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.449,
+      "response_bytes": 859,
+      "response_gzip_bytes": 347,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 13,
+        "rows_written": 0
+      },
+      "id": "effect:10050014",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/effect%3A10038153/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.398,
+      "response_bytes": 412,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10038153",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10022617/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.025,
+      "response_bytes": 580,
+      "response_gzip_bytes": 317,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10022617",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10003544/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.899,
+      "response_bytes": 7885,
+      "response_gzip_bytes": 1249,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 154,
+        "rows_written": 0
+      },
+      "id": "effect:10003544",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10013911/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.937,
+      "response_bytes": 7765,
+      "response_gzip_bytes": 1236,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 289,
+        "rows_written": 0
+      },
+      "id": "effect:10013911",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10018175/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.749,
+      "response_bytes": 419,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10018175",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A253182/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.188,
+      "response_bytes": 5515,
+      "response_gzip_bytes": 881,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 104,
+        "rows_written": 0
+      },
+      "id": "drug:253182",
+      "returned_neighbors": 32,
+      "returned_edges": 34
+    },
+    {
+      "path": "/api/node/effect%3A10051387/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.374,
+      "response_bytes": 415,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10051387",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10027649/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.497,
+      "response_bytes": 579,
+      "response_gzip_bytes": 317,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10027649",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10020040/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.822,
+      "response_bytes": 426,
+      "response_gzip_bytes": 282,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10020040",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10028606/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.469,
+      "response_bytes": 1618,
+      "response_gzip_bytes": 462,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 28,
+        "rows_written": 0
+      },
+      "id": "effect:10028606",
+      "returned_neighbors": 9,
+      "returned_edges": 9
+    },
+    {
+      "path": "/api/node/effect%3A10029315/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.543,
+      "response_bytes": 570,
+      "response_gzip_bytes": 309,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10029315",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10041834/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.387,
+      "response_bytes": 570,
+      "response_gzip_bytes": 310,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10041834",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/drug%3A613391/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.145,
+      "response_bytes": 6441,
+      "response_gzip_bytes": 983,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 118,
+        "rows_written": 0
+      },
+      "id": "drug:613391",
+      "returned_neighbors": 39,
+      "returned_edges": 39
+    },
+    {
+      "path": "/api/node/drug%3A2047628/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.815,
+      "response_bytes": 896,
+      "response_gzip_bytes": 361,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 14,
+        "rows_written": 0
+      },
+      "id": "drug:2047628",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/effect%3A10020957/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.699,
+      "response_bytes": 564,
+      "response_gzip_bytes": 306,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10020957",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10000128/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.517,
+      "response_bytes": 1462,
+      "response_gzip_bytes": 438,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 25,
+        "rows_written": 0
+      },
+      "id": "effect:10000128",
+      "returned_neighbors": 8,
+      "returned_edges": 8
+    },
+    {
+      "path": "/api/node/effect%3A10036450/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.588,
+      "response_bytes": 2084,
+      "response_gzip_bytes": 500,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 37,
+        "rows_written": 0
+      },
+      "id": "effect:10036450",
+      "returned_neighbors": 12,
+      "returned_edges": 12
+    },
+    {
+      "path": "/api/node/effect%3A10021028/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.114,
+      "response_bytes": 7820,
+      "response_gzip_bytes": 1250,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 160,
+        "rows_written": 0
+      },
+      "id": "effect:10021028",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/drug%3A223779/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.846,
+      "response_bytes": 2466,
+      "response_gzip_bytes": 568,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 44,
+        "rows_written": 0
+      },
+      "id": "drug:223779",
+      "returned_neighbors": 14,
+      "returned_edges": 14
+    },
+    {
+      "path": "/api/node/drug%3A17128/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.082,
+      "response_bytes": 8191,
+      "response_gzip_bytes": 1221,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 290,
+        "rows_written": 0
+      },
+      "id": "drug:17128",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10012642/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.762,
+      "response_bytes": 414,
+      "response_gzip_bytes": 272,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10012642",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A21107/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.985,
+      "response_bytes": 8107,
+      "response_gzip_bytes": 1160,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 164,
+        "rows_written": 0
+      },
+      "id": "drug:21107",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10004222/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.753,
+      "response_bytes": 419,
+      "response_gzip_bytes": 278,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10004222",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10051560/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.147,
+      "response_bytes": 429,
+      "response_gzip_bytes": 282,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10051560",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10042159/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.497,
+      "response_bytes": 670,
+      "response_gzip_bytes": 343,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 11,
+        "rows_written": 0
+      },
+      "id": "effect:10042159",
+      "returned_neighbors": 2,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10046615/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.463,
+      "response_bytes": 419,
+      "response_gzip_bytes": 278,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10046615",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A1546438/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.232,
+      "response_bytes": 6494,
+      "response_gzip_bytes": 1057,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 119,
+        "rows_written": 0
+      },
+      "id": "drug:1546438",
+      "returned_neighbors": 39,
+      "returned_edges": 39
+    },
+    {
+      "path": "/api/node/effect%3A10020466/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.696,
+      "response_bytes": 1195,
+      "response_gzip_bytes": 398,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 19,
+        "rows_written": 0
+      },
+      "id": "effect:10020466",
+      "returned_neighbors": 6,
+      "returned_edges": 6
+    },
+    {
+      "path": "/api/node/effect%3A10015237/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.001,
+      "response_bytes": 417,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10015237",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A2600867/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.568,
+      "response_bytes": 731,
+      "response_gzip_bytes": 325,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "drug:2600867",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10049088/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.568,
+      "response_bytes": 416,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10049088",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10076229/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.617,
+      "response_bytes": 1462,
+      "response_gzip_bytes": 434,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 25,
+        "rows_written": 0
+      },
+      "id": "effect:10076229",
+      "returned_neighbors": 8,
+      "returned_edges": 8
+    },
+    {
+      "path": "/api/node/effect%3A10049118/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.706,
+      "response_bytes": 423,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10049118",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10010914/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.079,
+      "response_bytes": 7744,
+      "response_gzip_bytes": 1230,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 181,
+        "rows_written": 0
+      },
+      "id": "effect:10010914",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10029313/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.703,
+      "response_bytes": 716,
+      "response_gzip_bytes": 329,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10029313",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10029216/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.833,
+      "response_bytes": 7762,
+      "response_gzip_bytes": 1259,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 319,
+        "rows_written": 0
+      },
+      "id": "effect:10029216",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10000971/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.524,
+      "response_bytes": 2833,
+      "response_gzip_bytes": 621,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 52,
+        "rows_written": 0
+      },
+      "id": "effect:10000971",
+      "returned_neighbors": 17,
+      "returned_edges": 17
+    },
+    {
+      "path": "/api/node/effect%3A10011010/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.162,
+      "response_bytes": 433,
+      "response_gzip_bytes": 287,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10011010",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10017745/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.687,
+      "response_bytes": 721,
+      "response_gzip_bytes": 330,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10017745",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/drug%3A623400/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.598,
+      "response_bytes": 7976,
+      "response_gzip_bytes": 1165,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 148,
+        "rows_written": 0
+      },
+      "id": "drug:623400",
+      "returned_neighbors": 49,
+      "returned_edges": 49
+    },
+    {
+      "path": "/api/node/drug%3A3264/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.167,
+      "response_bytes": 8174,
+      "response_gzip_bytes": 1288,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 363,
+        "rows_written": 0
+      },
+      "id": "drug:3264",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10003694/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.531,
+      "response_bytes": 575,
+      "response_gzip_bytes": 327,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 8,
+        "rows_written": 0
+      },
+      "id": "effect:10003694",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10048943/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.431,
+      "response_bytes": 1593,
+      "response_gzip_bytes": 447,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 28,
+        "rows_written": 0
+      },
+      "id": "effect:10048943",
+      "returned_neighbors": 9,
+      "returned_edges": 9
+    },
+    {
+      "path": "/api/node/effect%3A10022102/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.907,
+      "response_bytes": 414,
+      "response_gzip_bytes": 272,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10022102",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A32613/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.886,
+      "response_bytes": 6156,
+      "response_gzip_bytes": 996,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 116,
+        "rows_written": 0
+      },
+      "id": "drug:32613",
+      "returned_neighbors": 38,
+      "returned_edges": 38
+    },
+    {
+      "path": "/api/node/effect%3A10000182/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.915,
+      "response_bytes": 1896,
+      "response_gzip_bytes": 493,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 34,
+        "rows_written": 0
+      },
+      "id": "effect:10000182",
+      "returned_neighbors": 11,
+      "returned_edges": 11
+    },
+    {
+      "path": "/api/node/effect%3A10041886/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.771,
+      "response_bytes": 418,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10041886",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10064343/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.659,
+      "response_bytes": 429,
+      "response_gzip_bytes": 282,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10064343",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A386938/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.743,
+      "response_bytes": 3096,
+      "response_gzip_bytes": 613,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 56,
+        "rows_written": 0
+      },
+      "id": "drug:386938",
+      "returned_neighbors": 18,
+      "returned_edges": 18
+    },
+    {
+      "path": "/api/node/effect%3A10016740/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.2,
+      "response_bytes": 1170,
+      "response_gzip_bytes": 389,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 19,
+        "rows_written": 0
+      },
+      "id": "effect:10016740",
+      "returned_neighbors": 6,
+      "returned_edges": 6
+    },
+    {
+      "path": "/api/node/effect%3A10020328/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.673,
+      "response_bytes": 1023,
+      "response_gzip_bytes": 383,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "id": "effect:10020328",
+      "returned_neighbors": 5,
+      "returned_edges": 5
+    },
+    {
+      "path": "/api/node/effect%3A10011487/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.58,
+      "response_bytes": 416,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10011487",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10035525/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.589,
+      "response_bytes": 1785,
+      "response_gzip_bytes": 482,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 31,
+        "rows_written": 0
+      },
+      "id": "effect:10035525",
+      "returned_neighbors": 10,
+      "returned_edges": 10
+    },
+    {
+      "path": "/api/node/drug%3A1112973/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.712,
+      "response_bytes": 8213,
+      "response_gzip_bytes": 1111,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 169,
+        "rows_written": 0
+      },
+      "id": "drug:1112973",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10034765/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.458,
+      "response_bytes": 2636,
+      "response_gzip_bytes": 576,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 49,
+        "rows_written": 0
+      },
+      "id": "effect:10034765",
+      "returned_neighbors": 16,
+      "returned_edges": 16
+    },
+    {
+      "path": "/api/node/effect%3A10024781/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.523,
+      "response_bytes": 415,
+      "response_gzip_bytes": 273,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10024781",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10008531/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.884,
+      "response_bytes": 7747,
+      "response_gzip_bytes": 1224,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 280,
+        "rows_written": 0
+      },
+      "id": "effect:10008531",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10043554/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.356,
+      "response_bytes": 7744,
+      "response_gzip_bytes": 1225,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 578,
+        "rows_written": 0
+      },
+      "id": "effect:10043554",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10028350/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.695,
+      "response_bytes": 4758,
+      "response_gzip_bytes": 864,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 91,
+        "rows_written": 0
+      },
+      "id": "effect:10028350",
+      "returned_neighbors": 30,
+      "returned_edges": 30
+    },
+    {
+      "path": "/api/node/drug%3A8987/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.518,
+      "response_bytes": 1365,
+      "response_gzip_bytes": 425,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 23,
+        "rows_written": 0
+      },
+      "id": "drug:8987",
+      "returned_neighbors": 7,
+      "returned_edges": 7
+    },
+    {
+      "path": "/api/node/effect%3A10038776/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.91,
+      "response_bytes": 856,
+      "response_gzip_bytes": 348,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 13,
+        "rows_written": 0
+      },
+      "id": "effect:10038776",
+      "returned_neighbors": 4,
+      "returned_edges": 4
+    },
+    {
+      "path": "/api/node/effect%3A10084272/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.641,
+      "response_bytes": 422,
+      "response_gzip_bytes": 281,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10084272",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A314684/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 3.309,
+      "response_bytes": 2894,
+      "response_gzip_bytes": 573,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 53,
+        "rows_written": 0
+      },
+      "id": "drug:314684",
+      "returned_neighbors": 16,
+      "returned_edges": 17
+    },
+    {
+      "path": "/api/node/drug%3A1537034/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.543,
+      "response_bytes": 1825,
+      "response_gzip_bytes": 465,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 32,
+        "rows_written": 0
+      },
+      "id": "drug:1537034",
+      "returned_neighbors": 10,
+      "returned_edges": 10
+    },
+    {
+      "path": "/api/node/effect%3A10018801/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.738,
+      "response_bytes": 7726,
+      "response_gzip_bytes": 1203,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 161,
+        "rows_written": 0
+      },
+      "id": "effect:10018801",
+      "returned_neighbors": 50,
+      "returned_edges": 50
+    },
+    {
+      "path": "/api/node/effect%3A10037898/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.534,
+      "response_bytes": 722,
+      "response_gzip_bytes": 331,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10037898",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10009230/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.428,
+      "response_bytes": 711,
+      "response_gzip_bytes": 326,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10009230",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/drug%3A25037/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.625,
+      "response_bytes": 7371,
+      "response_gzip_bytes": 1167,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 137,
+        "rows_written": 0
+      },
+      "id": "drug:25037",
+      "returned_neighbors": 45,
+      "returned_edges": 45
+    },
+    {
+      "path": "/api/node/effect%3A10022057/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.493,
+      "response_bytes": 717,
+      "response_gzip_bytes": 326,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 10,
+        "rows_written": 0
+      },
+      "id": "effect:10022057",
+      "returned_neighbors": 3,
+      "returned_edges": 3
+    },
+    {
+      "path": "/api/node/effect%3A10005815/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.689,
+      "response_bytes": 422,
+      "response_gzip_bytes": 276,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10005815",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/effect%3A10017940/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.755,
+      "response_bytes": 570,
+      "response_gzip_bytes": 309,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 7,
+        "rows_written": 0
+      },
+      "id": "effect:10017940",
+      "returned_neighbors": 2,
+      "returned_edges": 2
+    },
+    {
+      "path": "/api/node/effect%3A10003416/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.549,
+      "response_bytes": 2048,
+      "response_gzip_bytes": 514,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 37,
+        "rows_written": 0
+      },
+      "id": "effect:10003416",
+      "returned_neighbors": 12,
+      "returned_edges": 12
+    },
+    {
+      "path": "/api/node/effect%3A10003986/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.485,
+      "response_bytes": 418,
+      "response_gzip_bytes": 275,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10003986",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    },
+    {
+      "path": "/api/node/drug%3A1539239/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.587,
+      "response_bytes": 2318,
+      "response_gzip_bytes": 528,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 40,
+        "rows_written": 0
+      },
+      "id": "drug:1539239",
+      "returned_neighbors": 13,
+      "returned_edges": 13
+    },
+    {
+      "path": "/api/node/effect%3A10025424/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.995,
+      "response_bytes": 1008,
+      "response_gzip_bytes": 373,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "id": "effect:10025424",
+      "returned_neighbors": 5,
+      "returned_edges": 5
+    },
+    {
+      "path": "/api/node/effect%3A10014945/neighbors?limit=50",
+      "status": 200,
+      "wall_ms": 2.751,
+      "response_bytes": 421,
+      "response_gzip_bytes": 279,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "id": "effect:10014945",
+      "returned_neighbors": 1,
+      "returned_edges": 1
+    }
+  ],
+  "searches": [
+    {
+      "path": "/api/search?q=metformin",
+      "status": 200,
+      "wall_ms": 2.642,
+      "response_bytes": 398,
+      "response_gzip_bytes": 262,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "query": "metformin",
+      "returned_results": 2
+    },
+    {
+      "path": "/api/search?q=headache",
+      "status": 200,
+      "wall_ms": 2.779,
+      "response_bytes": 734,
+      "response_gzip_bytes": 324,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 14,
+        "rows_written": 0
+      },
+      "query": "headache",
+      "returned_results": 7
+    },
+    {
+      "path": "/api/search?q=nausea",
+      "status": 200,
+      "wall_ms": 2.764,
+      "response_bytes": 384,
+      "response_gzip_bytes": 249,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 4,
+        "rows_written": 0
+      },
+      "query": "nausea",
+      "returned_results": 2
+    },
+    {
+      "path": "/api/search?q=diabetes",
+      "status": 200,
+      "wall_ms": 2.54,
+      "response_bytes": 870,
+      "response_gzip_bytes": 347,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 16,
+        "rows_written": 0
+      },
+      "query": "diabetes",
+      "returned_results": 8
+    },
+    {
+      "path": "/api/search?q=rash",
+      "status": 200,
+      "wall_ms": 3.182,
+      "response_bytes": 1552,
+      "response_gzip_bytes": 443,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 70,
+        "rows_written": 0
+      },
+      "query": "rash",
+      "returned_results": 20
+    },
+    {
+      "path": "/api/search?q=blood%20pressure",
+      "status": 200,
+      "wall_ms": 2.669,
+      "response_bytes": 1176,
+      "response_gzip_bytes": 367,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 24,
+        "rows_written": 0
+      },
+      "query": "blood pressure",
+      "returned_results": 12
+    },
+    {
+      "path": "/api/search?q=fatigue",
+      "status": 200,
+      "wall_ms": 2.38,
+      "response_bytes": 314,
+      "response_gzip_bytes": 224,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 2,
+        "rows_written": 0
+      },
+      "query": "fatigue",
+      "returned_results": 1
+    },
+    {
+      "path": "/api/search?q=pain",
+      "status": 200,
+      "wall_ms": 2.522,
+      "response_bytes": 1509,
+      "response_gzip_bytes": 436,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 1
+        },
+        "duration": 1,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 162,
+        "rows_written": 0
+      },
+      "query": "pain",
+      "returned_results": 20
+    },
+    {
+      "path": "/api/search?q=sertraline",
+      "status": 200,
+      "wall_ms": 2.459,
+      "response_bytes": 313,
+      "response_gzip_bytes": 218,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 2,
+        "rows_written": 0
+      },
+      "query": "sertraline",
+      "returned_results": 1
+    },
+    {
+      "path": "/api/search?q=sleep",
+      "status": 200,
+      "wall_ms": 2.531,
+      "response_bytes": 927,
+      "response_gzip_bytes": 352,
+      "d1_meta": {
+        "served_by": "miniflare.db",
+        "served_by_primary": true,
+        "total_attempts": 1,
+        "timings": {
+          "sql_duration_ms": 0
+        },
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 7892992,
+        "rows_read": 20,
+        "rows_written": 0
+      },
+      "query": "sleep",
+      "returned_results": 10
+    }
+  ],
+  "summary": {
+    "neighbors": {
+      "calls": 220,
+      "wall_ms_p50": 2.809,
+      "wall_ms_p95": 3.939,
+      "wall_ms_max": 27.692,
+      "response_gzip_bytes_p50": 389,
+      "response_gzip_bytes_p95": 1249,
+      "response_gzip_bytes_max": 1308,
+      "total_rows_read": 29035,
+      "mean_rows_read": 131.977,
+      "max_rows_read": 2321,
+      "total_rows_written": 0,
+      "max_rows_written": 0,
+      "meta_available_reads": 220,
+      "meta_available_writes": 220
+    },
+    "search": {
+      "calls": 10,
+      "wall_ms_p50": 2.54,
+      "wall_ms_p95": 3.182,
+      "wall_ms_max": 3.182,
+      "response_gzip_bytes_p50": 324,
+      "response_gzip_bytes_p95": 443,
+      "response_gzip_bytes_max": 443,
+      "total_rows_read": 318,
+      "mean_rows_read": 31.8,
+      "max_rows_read": 162,
+      "total_rows_written": 0,
+      "max_rows_written": 0,
+      "meta_available_reads": 10,
+      "meta_available_writes": 10
+    }
+  }
+}

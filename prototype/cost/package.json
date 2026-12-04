@@ -1,0 +1,13 @@
+{
+  "name": "meds-cost-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build_full.py",
+    "dev": "wrangler dev --local",
+    "measure": "node measure.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

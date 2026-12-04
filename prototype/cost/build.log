@@ -1,0 +1,15 @@
+US labels mapped to ingredients: 35,340; distinct ingredients: 1,309
+RxClass 250/1,309: fetched=0, cached=250, failed=0, matched condition edges=271
+RxClass 500/1,309: fetched=173, cached=327, failed=0, matched condition edges=523
+RxClass 750/1,309: fetched=423, cached=327, failed=0, matched condition edges=868
+RxClass 1,000/1,309: fetched=673, cached=327, failed=0, matched condition edges=1,249
+RxClass 1,250/1,309: fetched=923, cached=327, failed=0, matched condition edges=1,637
+RxClass 1,309/1,309: fetched=982, cached=327, failed=0, matched condition edges=1,737
+
+BUILD SUMMARY
+Nodes by type: {"drug": 1309, "effect": 3620}
+Edges by kind: effect=46,938, condition=1,737
+SQLite file: 7,888,896 bytes
+SQL dump: 3,220,249 bytes
+D1 logical row writes (node rows + node PK index + edge rows + edge PK index + 2 edge-index entries + one FTS row per node): 209,487
+Condition fetch complete: True; state: /home/lou/Projects/meds/prototype/cost/build-state.json

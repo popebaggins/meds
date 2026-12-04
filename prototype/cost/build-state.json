@@ -1,0 +1,9 @@
+{
+  "ingredients_total": 1309,
+  "rxclass_fetched": 982,
+  "rxclass_cache_hits": 327,
+  "rxclass_failures": 0,
+  "rxclass_processed": 1309,
+  "condition_edges_matched": 1737,
+  "condition_fetch_complete": true
+}
