@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search a drug and view effects listed on its labels.">
+    <meta name="theme-color" content="#f7f8f5">
+    <title>Drug effects on labels</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <a class="wordmark" href="/" aria-label="Meds graph home">meds<span>graph</span></a>
+        <span class="dataset-label"><span class="status-dot" aria-hidden="true"></span>OnSIDES</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Drug and effect graph</p>
+          <h1 id="page-title">Drug effects on labels</h1>
+          <p class="intro-copy">Search a drug, then select its node to see effects listed on labels.</p>
+        </div>
+      </section>
+
+      <section class="explorer" aria-label="Drug graph explorer">
+        <div class="explorer-bar">
+          <form id="search-form" role="search" autocomplete="off">
+            <label for="drug-search">Search drugs</label>
+            <div class="search-control">
+              <input id="drug-search" name="q" type="search" placeholder="Type a drug name" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+              <button type="submit">Find drug</button>
+            </div>
+            <div id="suggestions" class="suggestions" role="listbox" aria-label="Drug suggestions" hidden></div>
+          </form>
+          <div class="legend" aria-label="Graph key">
+            <span><i class="key-dot drug-key" aria-hidden="true"></i>Drug</span>
+            <span><i class="key-dot effect-key" aria-hidden="true"></i>Effect</span>
+          </div>
+        </div>
+
+        <div class="graph-frame">
+          <div id="graph" role="img" aria-label="Drug and effect graph. Select a drug node to show effects listed on labels."></div>
+          <div id="graph-message" class="graph-message" role="status">Search for a drug to start.</div>
+          <div id="edge-tooltip" class="edge-tooltip" role="status" hidden></div>
+        </div>
+        <p class="graph-help">Select a drug node to show or hide its effects.</p>
+      </section>
+
+      <footer class="page-footer">Information only. Not medical advice.</footer>
+    </main>
+    <script src="/vendor/cytoscape.min.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
