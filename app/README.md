@@ -20,8 +20,19 @@ This writes:
 - `db/rxclass_cache/` (gitignored) — cached NLM RxClass `may_treat` responses, one per ingredient, fetched throttled under 10 requests/second. Only a cold cache is slow; re-running the build after the first time is instant.
 - `tests/fixtures.json` — a few well-known drug/effect pairs and weights, independently re-derivable from the raw CSVs, checked by `tests/fixtures.test.ts` against `db/seed.sql`.
 - `tests/condition_fixtures.json` — known matched and known-gap condition pairs (see "Condition edges" below), checked by `tests/condition-fixtures.test.ts` against `db/seed.sql`.
+- `public/data-info.json` — a public static asset (deployed alongside the rest of `public/`, not gitignored content) recording the OnSIDES release, build date, and graph size. Read client-side by `public/data-info.js` to show the version badge in the header and the data-currency note on `/disclaimer`.
 
 Effect edges include `boxed_warning=1` when at least one US OnSIDES label lists the effect in its `BW` (boxed-warning) section.
+
+### Rebuilding from a new OnSIDES release
+
+Running `python3 scripts/build_seed.py` is the one command that rebuilds everything above from scratch — nodes, edges, search index, staged import batches, condition edges, test fixtures, and `data-info.json`. To pick up a new OnSIDES release:
+
+1. Replace the CSVs (and, if present, the `onsides-vX.Y.Z.zip` archive) in `../prototype/data-raw/` with the new release's.
+2. Run `python3 scripts/build_seed.py` again from `app/`. `data-info.json`'s `onsides_release` is read from the `onsides-vX.Y.Z.zip` archive's filename, so it updates automatically; if no archive is present it falls back to the last-known version hardcoded in `build_seed.py` (`FALLBACK_ONSIDES_RELEASE`) — update that constant too in that case.
+3. Re-apply the schema and re-run the staged import (see "Deploy" below) so the remote database picks up the new data.
+
+Tested on the current release (OnSIDES v3.1.1, 2026-12-04): a clean run produces 1,866 drugs, 3,620 effects, 46,938 effect edges, and 1,567 condition edges, and `npm test` passes against the result.
 
 ### Condition edges
 
@@ -46,13 +57,14 @@ The local site is served by Wrangler. API routes:
 - `GET /api/search?q=metf` — drug name prefix suggestions, up to 10 results.
 - `GET /api/node/drug%3A6809/neighbors?limit=50` — effects listed for a drug, up to 50, ordered by label weight. Each edge includes a `boxed_warning` boolean.
 - `GET /api/node/effect%3A10020772/neighbors?limit=50` — drugs listed for a condition (an effect node), up to 50, each edge sourced from MED-RT. Same endpoint as above; the response shape only depends on the node's own outgoing edges.
-- `GET /disclaimer` — full information-only disclaimer.
+- `GET /disclaimer` — full information-only disclaimer, including required data credits and the data-currency note.
+- `GET /data-info.json` — static asset with the OnSIDES release, build date, and graph size, used by the header version badge and the disclaimer's currency note.
 
 The first-visit banner is shown once per browser, can be dismissed, and is tracked in local storage. The footer disclaimer link remains available. The count is the number of distinct effects loaded across drugs opened during the current page visit; it is labelled as listed on labels, not how often.
 
 ## Test
 
-The Vitest Worker pool runs the real Worker against its local D1 database, and a plain Node suite checks banned content, the condition-matching self-test (`scripts/test_condition_matching.py`), and (when `db/seed.sql` has been built) the known pairs in `tests/fixtures.json` and `tests/condition_fixtures.json` against it:
+The Vitest Worker pool runs the real Worker against its local D1 database, and a plain Node suite checks banned content, the condition-matching self-test (`scripts/test_condition_matching.py`), the required credits and version/date display (`tests/attribution.test.ts`), and (when `db/seed.sql` and `public/data-info.json` have been built) the known pairs in `tests/fixtures.json` and `tests/condition_fixtures.json` against the generated data:
 
 ```sh
 npm test

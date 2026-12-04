@@ -12,7 +12,7 @@
     <main class="page-shell">
       <header class="page-header">
         <a class="wordmark" href="/" aria-label="Meds graph home">meds<span>graph</span></a>
-        <span class="dataset-label"><span class="status-dot" aria-hidden="true"></span>OnSIDES</span>
+        <span class="dataset-label"><span class="status-dot" aria-hidden="true"></span>OnSIDES<span id="data-version-badge" class="data-version"></span></span>
       </header>
 
       <aside id="first-visit-banner" class="safety-banner" role="note" hidden>
@@ -65,6 +65,7 @@
       </footer>
     </main>
     <script src="/vendor/cytoscape.min.js"></script>
+    <script src="/data-info.js" type="module"></script>
     <script src="/app.js" type="module"></script>
   </body>
 </html>
