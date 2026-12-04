@@ -1,0 +1,21 @@
+{
+  "matched_pairs": [
+    {
+      "ingredient_id": "29046",
+      "ingredient_name": "lisinopril",
+      "effect_id": "10020772",
+      "effect_name": "Hypertension"
+    }
+  ],
+  "documented_gaps": [
+    {
+      "ingredient_id": "26225",
+      "ingredient_name": "ondansetron",
+      "effect_id": "10028813",
+      "effect_name": "Nausea"
+    }
+  ],
+  "metadata": {
+    "total_condition_edges": 1567
+  }
+}

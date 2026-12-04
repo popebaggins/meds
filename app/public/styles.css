@@ -295,6 +295,25 @@ h1 {
   inset: 0;
 }
 
+.graph-heading {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: rgb(255 255 255 / 94%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.graph-heading[hidden] {
+  display: none;
+}
+
 .graph-message {
   position: absolute;
   inset: 0;
@@ -334,6 +353,13 @@ h1 {
 
 .edge-tooltip[hidden] {
   display: none;
+}
+
+.edge-tooltip a {
+  color: var(--drug);
+  pointer-events: auto;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .graph-help {

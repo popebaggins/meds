@@ -2,12 +2,18 @@ const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#drug-search");
 const suggestions = document.querySelector("#suggestions");
 const graphMessage = document.querySelector("#graph-message");
+const graphHeading = document.querySelector("#graph-heading");
 const tooltip = document.querySelector("#edge-tooltip");
 const graphElement = document.querySelector("#graph");
 const firstVisitBanner = document.querySelector("#first-visit-banner");
 const dismissBanner = document.querySelector("#dismiss-banner");
 const effectCount = document.querySelector("#effect-count");
 const openedEffects = new Set();
+
+// Only MED-RT has a link-out so far; OnSIDES per-edge sourcing is tracked separately (issue #13).
+const SOURCE_LINKS = {
+  "MED-RT": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/MED-RT/index.html",
+};
 
 const bannerStorageKey = "meds-graph-safety-banner-seen";
 try {
@@ -22,7 +28,7 @@ dismissBanner.addEventListener("click", () => {
 });
 
 let cy;
-let selectedDrug;
+let selectedNode;
 let expanded = false;
 let searchTimer;
 let searchRequest = 0;
@@ -32,7 +38,12 @@ let loadingNeighbors = false;
 function setMessage(message, visible = true) {
   graphMessage.textContent = message;
   graphMessage.hidden = !visible;
-  graphMessage.classList.toggle("graph-message--top", Boolean(selectedDrug));
+  graphMessage.classList.toggle("graph-message--top", Boolean(selectedNode));
+}
+
+function setHeading(text) {
+  graphHeading.textContent = text;
+  graphHeading.hidden = !text;
 }
 
 function closeSuggestions() {
@@ -41,16 +52,21 @@ function closeSuggestions() {
   searchInput.removeAttribute("aria-activedescendant");
 }
 
-function chooseDrug(drug) {
-  selectedDrug = drug;
+function resetToNode(node) {
+  selectedNode = node;
   expanded = false;
-  searchInput.value = drug.label;
-  closeSuggestions();
   tooltip.hidden = true;
   cy.elements().remove();
-  cy.add({ data: { id: drug.id, label: drug.label, type: "drug" } });
+  cy.add({ data: { id: node.id, label: node.label, type: node.type } });
   cy.layout({ name: "grid", fit: true, padding: 70, avoidOverlap: true }).run();
+  setHeading("");
   setMessage("", false);
+}
+
+function chooseDrug(drug) {
+  searchInput.value = drug.label;
+  closeSuggestions();
+  resetToNode({ id: drug.id, label: drug.label, type: "drug" });
 }
 
 function showSuggestions(results) {
@@ -88,7 +104,7 @@ searchInput.addEventListener("input", () => {
   if (!query) {
     ++searchRequest;
     closeSuggestions();
-    setMessage("Search for a drug to start.", !selectedDrug);
+    setMessage("Search for a drug to start.", !selectedNode);
     return;
   }
   searchTimer = setTimeout(async () => {
@@ -153,50 +169,50 @@ searchForm.addEventListener("submit", async (event) => {
   }
 });
 
-async function expandDrug() {
-  if (!selectedDrug || loadingNeighbors) return;
+async function expandNode(node) {
+  if (loadingNeighbors) return;
   if (expanded) {
-    expanded = false;
-    cy.elements().remove();
-    cy.add({ data: { id: selectedDrug.id, label: selectedDrug.label, type: "drug" } });
-    cy.layout({ name: "grid", fit: true, padding: 70 }).run();
-    tooltip.hidden = true;
-    setMessage("", false);
+    resetToNode(node);
     return;
   }
 
+  const isEffect = node.type === "effect";
   loadingNeighbors = true;
-  setMessage("Loading listed effects…", true);
+  setMessage(isEffect ? "Loading drugs listed for this condition…" : "Loading listed effects…", true);
   try {
-    const response = await fetch(`/api/node/${encodeURIComponent(selectedDrug.id)}/neighbors?limit=50`);
-    if (!response.ok) throw new Error("Effects request failed");
+    const response = await fetch(`/api/node/${encodeURIComponent(node.id)}/neighbors?limit=50`);
+    if (!response.ok) throw new Error("Neighbors request failed");
     const data = await response.json();
     expanded = true;
     cy.elements().remove();
-    cy.add({ data: { id: selectedDrug.id, label: selectedDrug.label, type: "drug" } });
+    cy.add({ data: { id: node.id, label: node.label, type: node.type } });
     const warningEffectIds = new Set(
       data.edges.filter((edge) => edge.boxed_warning).map((edge) => edge.dst),
     );
-    for (const node of data.nodes) {
-      const boxedWarning = warningEffectIds.has(node.id);
-      if (boxedWarning) openedEffects.add(node.id);
+    for (const neighbor of data.nodes) {
+      const boxedWarning = warningEffectIds.has(neighbor.id);
       cy.add({
         data: {
-          id: node.id,
-          label: boxedWarning ? `${node.label}\nboxed warning on label` : node.label,
-          type: node.type,
+          id: neighbor.id,
+          label: boxedWarning ? `${neighbor.label}\nboxed warning on label` : neighbor.label,
+          type: neighbor.type,
           boxed_warning: boxedWarning ? 1 : 0,
         },
       });
-      openedEffects.add(node.id);
+      // Opening a drug reveals effects listed on its labels; opening an
+      // effect reveals drugs, which the count does not track.
+      if (!isEffect) openedEffects.add(neighbor.id);
     }
-    effectCount.textContent = `${openedEffects.size} effects listed on labels across opened drugs`;
+    if (!isEffect) {
+      effectCount.textContent = `${openedEffects.size} effects listed on labels across opened drugs`;
+    }
     for (const edge of data.edges) {
       cy.add({
         data: {
           id: `${edge.src}-${edge.dst}`,
           source: edge.src,
           target: edge.dst,
+          kind: edge.kind,
           src_name: edge.src_name,
           weight: edge.weight,
           boxed_warning: edge.boxed_warning ? 1 : 0,
@@ -210,24 +226,46 @@ async function expandDrug() {
       avoidOverlap: true,
       animate: false,
     }).run();
+    setHeading(data.nodes.length ? (isEffect ? "Drugs listed for this condition" : "Effects listed on labels") : "");
     setMessage(
-      data.nodes.length ? `${data.nodes.length} effects listed on labels.` : "No effects are listed for this drug in this data.",
+      data.nodes.length
+        ? ""
+        : (isEffect ? "No drugs are listed for this condition in this data." : "No effects are listed for this drug in this data."),
       data.nodes.length === 0,
     );
   } catch {
-    setMessage("Effects could not be loaded.", true);
+    setHeading("");
+    setMessage(isEffect ? "Drugs listed for this condition could not be loaded." : "Effects could not be loaded.", true);
   } finally {
     loadingNeighbors = false;
   }
 }
 
+function handleNodeTap(event) {
+  const node = event.target.data();
+  if (!selectedNode || node.id !== selectedNode.id) {
+    resetToNode({ id: node.id, label: node.label, type: node.type });
+  }
+  expandNode(selectedNode);
+}
+
 function showEdgeSource(event) {
   const container = graphElement.getBoundingClientRect();
   const position = event.renderedPosition ?? event.position;
-  const source = event.target.data("src_name");
-  tooltip.textContent = event.target.data("boxed_warning")
-    ? `Source: ${source} · boxed warning on label`
-    : `Source: ${source}`;
+  const sourceName = event.target.data("src_name");
+  const sourceUrl = SOURCE_LINKS[sourceName];
+  tooltip.replaceChildren(document.createTextNode("Source: "));
+  if (sourceUrl) {
+    const link = document.createElement("a");
+    link.href = sourceUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = sourceName;
+    tooltip.append(link);
+  } else {
+    tooltip.append(document.createTextNode(sourceName));
+  }
+  if (event.target.data("boxed_warning")) tooltip.append(document.createTextNode(" · boxed warning on label"));
   tooltip.hidden = false;
   tooltip.style.left = `${Math.max(8, Math.min(position.x + 14, container.width - 150))}px`;
   tooltip.style.top = `${Math.max(8, Math.min(position.y + 12, container.height - 44))}px`;
@@ -297,13 +335,17 @@ cy = window.cytoscape({
       },
     },
     {
+      selector: "edge[kind = 'condition']",
+      style: { "line-style": "dashed" },
+    },
+    {
       selector: "edge:selected",
       style: { "line-color": "#26756d", width: 3 },
     },
   ],
 });
 
-cy.on("tap", "node[type = 'drug']", expandDrug);
+cy.on("tap", "node", handleNodeTap);
 cy.on("mouseover", "edge", showEdgeSource);
 cy.on("tap", "edge", showEdgeSource);
 cy.on("mouseout", "edge", () => { tooltip.hidden = true; });
