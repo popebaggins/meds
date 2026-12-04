@@ -4,6 +4,22 @@ const suggestions = document.querySelector("#suggestions");
 const graphMessage = document.querySelector("#graph-message");
 const tooltip = document.querySelector("#edge-tooltip");
 const graphElement = document.querySelector("#graph");
+const firstVisitBanner = document.querySelector("#first-visit-banner");
+const dismissBanner = document.querySelector("#dismiss-banner");
+const effectCount = document.querySelector("#effect-count");
+const openedEffects = new Set();
+
+const bannerStorageKey = "meds-graph-safety-banner-seen";
+try {
+  const seen = localStorage.getItem(bannerStorageKey) === "true";
+  firstVisitBanner.hidden = seen;
+  if (!seen) localStorage.setItem(bannerStorageKey, "true");
+} catch {
+  firstVisitBanner.hidden = false;
+}
+dismissBanner.addEventListener("click", () => {
+  firstVisitBanner.hidden = true;
+});
 
 let cy;
 let selectedDrug;
@@ -158,9 +174,23 @@ async function expandDrug() {
     expanded = true;
     cy.elements().remove();
     cy.add({ data: { id: selectedDrug.id, label: selectedDrug.label, type: "drug" } });
+    const warningEffectIds = new Set(
+      data.edges.filter((edge) => edge.boxed_warning).map((edge) => edge.dst),
+    );
     for (const node of data.nodes) {
-      cy.add({ data: { id: node.id, label: node.label, type: node.type } });
+      const boxedWarning = warningEffectIds.has(node.id);
+      if (boxedWarning) openedEffects.add(node.id);
+      cy.add({
+        data: {
+          id: node.id,
+          label: boxedWarning ? `${node.label}\nboxed warning on label` : node.label,
+          type: node.type,
+          boxed_warning: boxedWarning ? 1 : 0,
+        },
+      });
+      openedEffects.add(node.id);
     }
+    effectCount.textContent = `${openedEffects.size} effects listed on labels across opened drugs`;
     for (const edge of data.edges) {
       cy.add({
         data: {
@@ -169,17 +199,14 @@ async function expandDrug() {
           target: edge.dst,
           src_name: edge.src_name,
           weight: edge.weight,
+          boxed_warning: edge.boxed_warning ? 1 : 0,
         },
       });
     }
     cy.layout({
-      name: "breadthfirst",
-      directed: true,
-      roots: cy.getElementById(selectedDrug.id),
-      circle: false,
+      name: "circle",
       fit: true,
       padding: 55,
-      spacingFactor: 1.45,
       avoidOverlap: true,
       animate: false,
     }).run();
@@ -197,7 +224,10 @@ async function expandDrug() {
 function showEdgeSource(event) {
   const container = graphElement.getBoundingClientRect();
   const position = event.renderedPosition ?? event.position;
-  tooltip.textContent = `Source: ${event.target.data("src_name")}`;
+  const source = event.target.data("src_name");
+  tooltip.textContent = event.target.data("boxed_warning")
+    ? `Source: ${source} · boxed warning on label`
+    : `Source: ${source}`;
   tooltip.hidden = false;
   tooltip.style.left = `${Math.max(8, Math.min(position.x + 14, container.width - 150))}px`;
   tooltip.style.top = `${Math.max(8, Math.min(position.y + 12, container.height - 44))}px`;
@@ -247,6 +277,14 @@ cy = window.cytoscape({
         width: 134,
         height: 60,
         "text-max-width": 116,
+      },
+    },
+    {
+      selector: "node[type = 'effect'][boxed_warning = 1]",
+      style: {
+        "border-width": 4,
+        "border-color": "#662d1b",
+        "border-style": "dashed",
       },
     },
     {
