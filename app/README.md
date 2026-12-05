@@ -62,7 +62,7 @@ The local site is served by Wrangler. API routes:
 
 The first-visit banner is shown once per browser, can be dismissed, and is tracked in local storage. The footer disclaimer link remains available. The count is the number of distinct effects loaded across drugs opened during the current page visit; it is labelled as listed on labels, not how often.
 
-Expansion is cumulative: selecting an unopened node adds up to 50 of its neighbours around it (a ring for the searched drug, an outward arc for anything deeper), "Show more" adds the next 50 on a wider ring, and selecting an opened node again collapses everything only it was keeping on screen. See `docs/adr/0001-ring-placement-with-collision-only-cose.md` for why placement is deterministic and cose is used only to resolve collisions.
+Expansion is cumulative: selecting an unopened node adds up to 50 of its neighbours in concentric rows around it (full rings for the searched drug, half-rings facing outward for anything deeper), "Show more" fills the next rows out, and selecting an opened node again collapses it, removing whatever is no longer connected to the searched drug. See `docs/adr/0001-deterministic-ring-placement.md` for why placement is deterministic and cose is not used.
 
 ## Test
 

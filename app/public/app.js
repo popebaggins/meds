@@ -15,12 +15,17 @@ const SOURCE_LINKS = {
 };
 
 const MORE_SUFFIX = "::more";
-const MIN_RING_RADIUS = 90;
-// Spacing between adjacent ring node centers, in pixels. Must clear the
-// widest rendered node — a 140px drug pill plus 2 × 8px style padding plus
-// its border, about 160px — with a visible gap, or the ring's own math
-// packs nodes into each other.
-const RING_NODE_SPACING = 175;
+// Minimum distance between neighbouring node centers, in pixels, both
+// along a row and between rows. Must clear the widest rendered node — a
+// 140px drug pill plus 2 × 8px style padding plus its border, about 160px —
+// in every direction, since rows run sideways on the left and right of a
+// ring.
+const RING_SPACING = 175;
+const RING_FIRST_ROW = 260;
+// Half-size of a node's box (with margin), for collision checks before the
+// node exists.
+const NODE_HALF_WIDTH = 85;
+const NODE_HALF_HEIGHT = 40;
 const VISIBLE_BOX = { includeOverlays: false };
 
 const bannerStorageKey = "meds-graph-safety-banner-seen";
@@ -49,7 +54,7 @@ let loadingNeighbors = false;
 // collapseNode).
 const childrenOf = new Map(); // nodeId -> Set<childId> (includes the "show more" chip's id)
 const parentsOf = new Map(); // nodeId -> Set<parentId>, used to aim a node's arc away from what revealed it
-const expandedState = new Map(); // nodeId -> { offset, hasMore, placement }
+const expandedState = new Map(); // nodeId -> { offset, hasMore, placement, slotsUsed }
 
 function setMessage(message, visible = true) {
   graphMessage.textContent = message;
@@ -210,24 +215,22 @@ function removeMoreChip(parentId) {
   }
 }
 
-// Layout decision (issue #12, settling the ring-vs-cose conflict flagged
-// in issue #6), made by trying each against real data:
+// Layout (issue #12; the ring-vs-cose decision is recorded in
+// docs/adr/0001-deterministic-ring-placement.md). Placement is
+// fully deterministic and never moves a node already on screen:
 //
-// 1. Neighbours of the clicked node are placed deterministically around
-//    it: a full ring for a node nothing else revealed (the searched drug),
-//    or an outward-facing arc for a node revealed by another, so its
-//    neighbours fan away from that parent instead of folding back over the
-//    parent's own ring. Each "show more" batch goes on a wider concentric
-//    ring/arc, so a long list (pregabalin, ~300 effects) reads as tidy
-//    rings rather than a pile.
-// 2. cose is NOT used to shape those rings: run over a fresh ring, even
-//    tuned gently, it discarded the ring and produced a distorted,
-//    overlapping blob.
-// 3. cose IS used for what it is good at, resolving collisions — but only
-//    when a new batch actually overlaps something already on screen (e.g.
-//    two neighbouring effects both expanded, whose arcs point the same
-//    way), and only moving the new nodes: everything already placed is
-//    locked so earlier rings never shift under the user.
+// - A clicked node's neighbours fill concentric rows around it, innermost
+//   first, so the most-listed neighbours sit closest. The searched drug
+//   gets full rings; a node revealed by another gets half-rings facing away
+//   from it, so they don't fold back over the parent's own rings.
+// - "Show more" keeps filling outward rows of the same placement.
+// - Before a node's first batch is placed, its half-rings are rotated (up to
+//   90° either side of straight outward) and then pushed further out until
+//   they overlap nothing on screen.
+//
+// cose is not used: whether shaping a ring or only resolving collisions with
+// existing nodes locked, it dragged nodes into the empty middle of rings
+// and flung others away into an overlapping clump.
 function polar(center, radius, angle) {
   return { x: center.x + radius * Math.cos(angle), y: center.y + radius * Math.sin(angle) };
 }
@@ -237,69 +240,114 @@ function firstParentOf(nodeId) {
   return parents && parents.size ? parents.values().next().value : null;
 }
 
-// Decided once, on a node's first expansion, and reused for its later
-// "show more" batches so they stay concentric with the first.
-function placementFor(nodeId) {
-  const existing = expandedState.get(nodeId)?.placement;
-  if (existing) return existing;
-  const parentId = firstParentOf(nodeId);
-  if (!parentId || !cy.getElementById(parentId).length) return { span: 2 * Math.PI, start: 0 };
-  const center = cy.getElementById(nodeId).position();
-  const from = cy.getElementById(parentId).position();
-  const outward = Math.atan2(center.y - from.y, center.x - from.x);
-  return { span: Math.PI, start: outward - Math.PI / 2 };
+function rowCapacity(placement, radius) {
+  return placement.span >= 2 * Math.PI
+    ? Math.max(1, Math.floor((2 * Math.PI * radius) / RING_SPACING))
+    : Math.floor((placement.span * radius) / RING_SPACING) + 1;
 }
 
-function ringPositions(nodeId, placement, newCount, priorCount) {
-  if (newCount === 0) return [];
-  const total = priorCount + newCount;
-  // Arc length must fit `total` nodes spaced RING_NODE_SPACING apart.
-  const radius = Math.max(MIN_RING_RADIUS, Math.round((total * RING_NODE_SPACING) / placement.span));
+// Every slot of a placement from `fromSlot` outward, filling each row
+// before moving out to the next.
+function* slots(center, placement, fromSlot) {
   const fullCircle = placement.span >= 2 * Math.PI;
-  const slots = fullCircle ? total : Math.max(1, total - 1);
-  const angleStep = placement.span / slots;
-  const center = cy.getElementById(nodeId).position();
-  return Array.from({ length: newCount }, (_, index) =>
-    polar(center, radius, placement.start + (priorCount + index) * angleStep));
+  let rowStartSlot = 0;
+  for (let row = 0; ; row++) {
+    const radius = placement.firstRow + row * RING_SPACING;
+    const capacity = rowCapacity(placement, radius);
+    for (let index = Math.max(0, fromSlot - rowStartSlot); index < capacity; index++) {
+      let angle;
+      if (fullCircle) {
+        // Stagger alternate rows by half a step so labels don't line up radially.
+        angle = placement.start + ((index + (row % 2) / 2) * 2 * Math.PI) / capacity;
+      } else {
+        angle = capacity === 1
+          ? placement.start + placement.span / 2
+          : placement.start + (index * placement.span) / (capacity - 1);
+      }
+      yield { slot: rowStartSlot + index, radius, position: polar(center, radius, angle) };
+    }
+    rowStartSlot += capacity;
+  }
+}
+
+function outerRadius(state) {
+  const lastSlot = Math.max(0, state.slotsUsed - 1 + (state.hasMore ? 1 : 0));
+  for (const { slot, radius } of slots({ x: 0, y: 0 }, state.placement, lastSlot)) {
+    if (slot === lastSlot) return radius;
+  }
+  return state.placement.firstRow;
+}
+
+// What a new batch must stay clear of: every node on screen, and the disc
+// each other opened node's rows occupy, so new neighbours never land inside
+// someone else's rings (which is what made rings look broken).
+function obstaclesFor(nodeId) {
+  const boxes = cy.nodes().map((node) => node.boundingBox(VISIBLE_BOX));
+  const discs = [];
+  for (const [id, state] of expandedState) {
+    const node = cy.getElementById(id);
+    if (id === nodeId || !node.length) continue;
+    discs.push({ center: node.position(), radius: outerRadius(state) + NODE_HALF_WIDTH });
+  }
+  return { boxes, discs };
 }
 
 function overlaps(a, b) {
   return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
 }
 
-function newNodesOverlapExisting(newIds, existingIds) {
-  const existingBoxes = existingIds
-    .map((id) => cy.getElementById(id))
-    .filter((node) => node.length)
-    .map((node) => node.boundingBox(VISIBLE_BOX));
-  return newIds.some((id) => {
-    const box = cy.getElementById(id).boundingBox(VISIBLE_BOX);
-    return existingBoxes.some((other) => overlaps(box, other));
-  });
+function collides(p, { boxes, discs }) {
+  const box = { x1: p.x - NODE_HALF_WIDTH, x2: p.x + NODE_HALF_WIDTH, y1: p.y - NODE_HALF_HEIGHT, y2: p.y + NODE_HALF_HEIGHT };
+  return boxes.some((other) => overlaps(box, other))
+    || discs.some((disc) => Math.hypot(p.x - disc.center.x, p.y - disc.center.y) < disc.radius);
 }
 
-function resolveCollisions(existingIds, newIds, idealEdgeLength) {
-  if (!newIds.length || !newNodesOverlapExisting(newIds, existingIds)) return;
-  const locked = [];
-  for (const id of existingIds) {
-    const node = cy.getElementById(id);
-    if (node.length && !node.locked()) {
-      node.lock();
-      locked.push(node);
+// Takes the next `count` free slots from `fromSlot`, skipping any that would
+// land on something already there (e.g. the searched drug's "show more"
+// rows reaching an effect that was opened in the meantime).
+function placeBatch(center, placement, fromSlot, count, obstacles) {
+  const taken = [];
+  if (count === 0) return taken;
+  let scanned = 0;
+  for (const candidate of slots(center, placement, fromSlot)) {
+    if (!collides(candidate.position, obstacles) || ++scanned > 5000) taken.push(candidate);
+    if (taken.length === count) break;
+  }
+  return taken;
+}
+
+// Decided once, on a node's first batch, and reused for its "show more"
+// batches so they keep filling the same rows: the first rotation (up to
+// 90° either side of straight outward), then the first distance, at which
+// the batch overlaps nothing on screen.
+function choosePlacement(nodeId, slotCount, obstacles) {
+  const center = cy.getElementById(nodeId).position();
+  const parentId = firstParentOf(nodeId);
+  if (!parentId || !cy.getElementById(parentId).length) {
+    return { span: 2 * Math.PI, start: 0, firstRow: RING_FIRST_ROW };
+  }
+  const from = cy.getElementById(parentId).position();
+  const outward = Math.atan2(center.y - from.y, center.x - from.x);
+  const rotations = [0];
+  for (let degrees = 15; degrees <= 90; degrees += 15) rotations.push(degrees, -degrees);
+  let best = null;
+  for (let push = 0; push <= 24; push++) {
+    for (const degrees of rotations) {
+      const placement = {
+        span: Math.PI,
+        start: outward + (degrees * Math.PI) / 180 - Math.PI / 2,
+        firstRow: RING_FIRST_ROW + push * RING_SPACING,
+      };
+      let collisions = 0;
+      for (const { slot, position } of slots(center, placement, 0)) {
+        if (slot >= slotCount) break;
+        if (collides(position, obstacles)) collisions++;
+      }
+      if (collisions === 0) return placement;
+      if (!best || collisions < best.collisions) best = { placement, collisions };
     }
   }
-  cy.layout({
-    name: "cose",
-    fit: false,
-    animate: false,
-    randomize: false,
-    numIter: 200,
-    gravity: 0,
-    idealEdgeLength,
-    nodeRepulsion: 20000,
-    nodeOverlap: 20,
-  }).run();
-  for (const node of locked) node.unlock();
+  return best.placement;
 }
 
 function fitView() {
@@ -326,14 +374,16 @@ async function loadNeighbors(parent, offset) {
     }
     removeMoreChip(parent.id);
 
-    const priorCount = childrenOf.get(parent.id)?.size ?? 0;
+    const previous = expandedState.get(parent.id);
+    const slotsUsed = previous?.slotsUsed ?? 0;
     const newNodes = data.nodes.filter((neighbor) => !cy.getElementById(neighbor.id).length);
-    const placement = placementFor(parent.id);
     // One extra slot after the batch for the "show more" chip, so it never
-    // sits on top of the last neighbour.
+    // sits on top of the last neighbour; the next batch reuses that slot.
     const slotCount = newNodes.length + (data.has_more ? 1 : 0);
-    const positions = ringPositions(parent.id, placement, slotCount, priorCount);
-    const existingIds = cy.nodes().map((node) => node.id());
+    const obstacles = obstaclesFor(parent.id);
+    const placement = previous?.placement ?? choosePlacement(parent.id, slotCount, obstacles);
+    const taken = placeBatch(cy.getElementById(parent.id).position(), placement, slotsUsed, slotCount, obstacles);
+    const positions = taken.map((candidate) => candidate.position);
 
     const warningEffectIds = new Set(
       data.edges.filter((edge) => edge.boxed_warning).map((edge) => edge.dst),
@@ -375,23 +425,23 @@ async function loadNeighbors(parent, offset) {
       });
     }
 
-    const loadedCount = offset + data.nodes.length;
-    expandedState.set(parent.id, { offset: loadedCount, hasMore: data.has_more, placement });
-    const newIds = newNodes.map((neighbor) => neighbor.id);
+    expandedState.set(parent.id, {
+      offset: offset + data.nodes.length,
+      hasMore: data.has_more,
+      placement,
+      // The next batch starts at the slot after the last neighbour placed
+      // (where the "show more" chip sits now).
+      slotsUsed: newNodes.length ? taken[newNodes.length - 1].slot + 1 : slotsUsed,
+    });
     if (data.has_more) {
       const moreId = moreChipId(parent.id);
       cy.add({ data: { id: moreId, label: "Show more", type: "more" }, position: positions[newNodes.length] });
       cy.add({ data: { id: `${parent.id}-${moreId}`, source: parent.id, target: moreId, kind: "more" } });
       linkChild(parent.id, moreId);
-      newIds.push(moreId);
     }
-
-    const center = cy.getElementById(parent.id).position();
-    const radius = positions.length ? Math.hypot(positions[0].x - center.x, positions[0].y - center.y) : MIN_RING_RADIUS;
-    resolveCollisions(existingIds, newIds, radius);
     fitView();
 
-    const totalShown = priorCount + newNodes.length;
+    const totalShown = childrenOf.get(parent.id)?.size ?? 0;
     setMessage(
       totalShown
         ? ""
