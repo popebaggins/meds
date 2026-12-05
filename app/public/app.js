@@ -2,7 +2,6 @@ const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#drug-search");
 const suggestions = document.querySelector("#suggestions");
 const graphMessage = document.querySelector("#graph-message");
-const graphHeading = document.querySelector("#graph-heading");
 const tooltip = document.querySelector("#edge-tooltip");
 const graphElement = document.querySelector("#graph");
 const firstVisitBanner = document.querySelector("#first-visit-banner");
@@ -14,6 +13,15 @@ const openedEffects = new Set();
 const SOURCE_LINKS = {
   "MED-RT": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/MED-RT/index.html",
 };
+
+const MORE_SUFFIX = "::more";
+const MIN_RING_RADIUS = 90;
+// Spacing between adjacent ring node centers, in pixels. Must clear the
+// widest rendered node — a 140px drug pill plus 2 × 8px style padding plus
+// its border, about 160px — with a visible gap, or the ring's own math
+// packs nodes into each other.
+const RING_NODE_SPACING = 175;
+const VISIBLE_BOX = { includeOverlays: false };
 
 const bannerStorageKey = "meds-graph-safety-banner-seen";
 try {
@@ -28,22 +36,25 @@ dismissBanner.addEventListener("click", () => {
 });
 
 let cy;
-let selectedNode;
-let expanded = false;
+let hasGraph = false;
+let rootId = null;
 let searchTimer;
 let searchRequest = 0;
 let currentSuggestions = [];
 let loadingNeighbors = false;
 
+// Cascade bookkeeping. A node can be revealed by more than one expanded
+// node (the same effect listed for two drugs); what stays on screen after a
+// collapse is decided by reachability from the searched drug (see
+// collapseNode).
+const childrenOf = new Map(); // nodeId -> Set<childId> (includes the "show more" chip's id)
+const parentsOf = new Map(); // nodeId -> Set<parentId>, used to aim a node's arc away from what revealed it
+const expandedState = new Map(); // nodeId -> { offset, hasMore, placement }
+
 function setMessage(message, visible = true) {
   graphMessage.textContent = message;
   graphMessage.hidden = !visible;
-  graphMessage.classList.toggle("graph-message--top", Boolean(selectedNode));
-}
-
-function setHeading(text) {
-  graphHeading.textContent = text;
-  graphHeading.hidden = !text;
+  graphMessage.classList.toggle("graph-message--top", hasGraph);
 }
 
 function closeSuggestions() {
@@ -53,13 +64,15 @@ function closeSuggestions() {
 }
 
 function resetToNode(node) {
-  selectedNode = node;
-  expanded = false;
+  hasGraph = true;
+  rootId = node.id;
   tooltip.hidden = true;
   cy.elements().remove();
-  cy.add({ data: { id: node.id, label: node.label, type: node.type } });
+  childrenOf.clear();
+  parentsOf.clear();
+  expandedState.clear();
+  cy.add({ data: { id: node.id, label: node.label, type: node.type }, position: { x: 0, y: 0 } });
   cy.layout({ name: "grid", fit: true, padding: 70, avoidOverlap: true }).run();
-  setHeading("");
   setMessage("", false);
 }
 
@@ -104,7 +117,7 @@ searchInput.addEventListener("input", () => {
   if (!query) {
     ++searchRequest;
     closeSuggestions();
-    setMessage("Search for a drug to start.", !selectedNode);
+    setMessage("Search for a drug to start.", !hasGraph);
     return;
   }
   searchTimer = setTimeout(async () => {
@@ -169,27 +182,163 @@ searchForm.addEventListener("submit", async (event) => {
   }
 });
 
-async function expandNode(node) {
-  if (loadingNeighbors) return;
-  if (expanded) {
-    resetToNode(node);
-    return;
-  }
+function moreChipId(parentId) {
+  return `${parentId}${MORE_SUFFIX}`;
+}
 
-  const isEffect = node.type === "effect";
+function ensureSet(map, key) {
+  if (!map.has(key)) map.set(key, new Set());
+  return map.get(key);
+}
+
+function linkChild(parentId, childId) {
+  ensureSet(childrenOf, parentId).add(childId);
+  ensureSet(parentsOf, childId).add(parentId);
+}
+
+function unlinkChild(parentId, childId) {
+  childrenOf.get(parentId)?.delete(childId);
+  parentsOf.get(childId)?.delete(parentId);
+}
+
+function removeMoreChip(parentId) {
+  const moreId = moreChipId(parentId);
+  const chip = cy.getElementById(moreId);
+  if (chip.length) {
+    unlinkChild(parentId, moreId);
+    cy.remove(chip);
+  }
+}
+
+// Layout decision (issue #12, settling the ring-vs-cose conflict flagged
+// in issue #6), made by trying each against real data:
+//
+// 1. Neighbours of the clicked node are placed deterministically around
+//    it: a full ring for a node nothing else revealed (the searched drug),
+//    or an outward-facing arc for a node revealed by another, so its
+//    neighbours fan away from that parent instead of folding back over the
+//    parent's own ring. Each "show more" batch goes on a wider concentric
+//    ring/arc, so a long list (pregabalin, ~300 effects) reads as tidy
+//    rings rather than a pile.
+// 2. cose is NOT used to shape those rings: run over a fresh ring, even
+//    tuned gently, it discarded the ring and produced a distorted,
+//    overlapping blob.
+// 3. cose IS used for what it is good at, resolving collisions — but only
+//    when a new batch actually overlaps something already on screen (e.g.
+//    two neighbouring effects both expanded, whose arcs point the same
+//    way), and only moving the new nodes: everything already placed is
+//    locked so earlier rings never shift under the user.
+function polar(center, radius, angle) {
+  return { x: center.x + radius * Math.cos(angle), y: center.y + radius * Math.sin(angle) };
+}
+
+function firstParentOf(nodeId) {
+  const parents = parentsOf.get(nodeId);
+  return parents && parents.size ? parents.values().next().value : null;
+}
+
+// Decided once, on a node's first expansion, and reused for its later
+// "show more" batches so they stay concentric with the first.
+function placementFor(nodeId) {
+  const existing = expandedState.get(nodeId)?.placement;
+  if (existing) return existing;
+  const parentId = firstParentOf(nodeId);
+  if (!parentId || !cy.getElementById(parentId).length) return { span: 2 * Math.PI, start: 0 };
+  const center = cy.getElementById(nodeId).position();
+  const from = cy.getElementById(parentId).position();
+  const outward = Math.atan2(center.y - from.y, center.x - from.x);
+  return { span: Math.PI, start: outward - Math.PI / 2 };
+}
+
+function ringPositions(nodeId, placement, newCount, priorCount) {
+  if (newCount === 0) return [];
+  const total = priorCount + newCount;
+  // Arc length must fit `total` nodes spaced RING_NODE_SPACING apart.
+  const radius = Math.max(MIN_RING_RADIUS, Math.round((total * RING_NODE_SPACING) / placement.span));
+  const fullCircle = placement.span >= 2 * Math.PI;
+  const slots = fullCircle ? total : Math.max(1, total - 1);
+  const angleStep = placement.span / slots;
+  const center = cy.getElementById(nodeId).position();
+  return Array.from({ length: newCount }, (_, index) =>
+    polar(center, radius, placement.start + (priorCount + index) * angleStep));
+}
+
+function overlaps(a, b) {
+  return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+}
+
+function newNodesOverlapExisting(newIds, existingIds) {
+  const existingBoxes = existingIds
+    .map((id) => cy.getElementById(id))
+    .filter((node) => node.length)
+    .map((node) => node.boundingBox(VISIBLE_BOX));
+  return newIds.some((id) => {
+    const box = cy.getElementById(id).boundingBox(VISIBLE_BOX);
+    return existingBoxes.some((other) => overlaps(box, other));
+  });
+}
+
+function resolveCollisions(existingIds, newIds, idealEdgeLength) {
+  if (!newIds.length || !newNodesOverlapExisting(newIds, existingIds)) return;
+  const locked = [];
+  for (const id of existingIds) {
+    const node = cy.getElementById(id);
+    if (node.length && !node.locked()) {
+      node.lock();
+      locked.push(node);
+    }
+  }
+  cy.layout({
+    name: "cose",
+    fit: false,
+    animate: false,
+    randomize: false,
+    numIter: 200,
+    gravity: 0,
+    idealEdgeLength,
+    nodeRepulsion: 20000,
+    nodeOverlap: 20,
+  }).run();
+  for (const node of locked) node.unlock();
+}
+
+function fitView() {
+  cy.fit(undefined, 55);
+}
+
+async function fetchNeighbors(nodeId, offset) {
+  const response = await fetch(`/api/node/${encodeURIComponent(nodeId)}/neighbors?limit=50&offset=${offset}`);
+  if (!response.ok) throw new Error("Neighbors request failed");
+  return response.json();
+}
+
+async function loadNeighbors(parent, offset) {
+  if (loadingNeighbors) return;
   loadingNeighbors = true;
+  const isEffect = parent.type === "effect";
   setMessage(isEffect ? "Loading drugs listed for this condition…" : "Loading listed effects…", true);
   try {
-    const response = await fetch(`/api/node/${encodeURIComponent(node.id)}/neighbors?limit=50`);
-    if (!response.ok) throw new Error("Neighbors request failed");
-    const data = await response.json();
-    expanded = true;
-    cy.elements().remove();
-    cy.add({ data: { id: node.id, label: node.label, type: node.type } });
+    const data = await fetchNeighbors(parent.id, offset);
+    // Collapsed away, or replaced by a new search, while the request was in flight.
+    if (!cy.getElementById(parent.id).length) {
+      setMessage("", false);
+      return;
+    }
+    removeMoreChip(parent.id);
+
+    const priorCount = childrenOf.get(parent.id)?.size ?? 0;
+    const newNodes = data.nodes.filter((neighbor) => !cy.getElementById(neighbor.id).length);
+    const placement = placementFor(parent.id);
+    // One extra slot after the batch for the "show more" chip, so it never
+    // sits on top of the last neighbour.
+    const slotCount = newNodes.length + (data.has_more ? 1 : 0);
+    const positions = ringPositions(parent.id, placement, slotCount, priorCount);
+    const existingIds = cy.nodes().map((node) => node.id());
+
     const warningEffectIds = new Set(
       data.edges.filter((edge) => edge.boxed_warning).map((edge) => edge.dst),
     );
-    for (const neighbor of data.nodes) {
+    newNodes.forEach((neighbor, index) => {
       const boxedWarning = warningEffectIds.has(neighbor.id);
       cy.add({
         data: {
@@ -198,18 +347,24 @@ async function expandNode(node) {
           type: neighbor.type,
           boxed_warning: boxedWarning ? 1 : 0,
         },
+        position: positions[index],
       });
+    });
+    for (const node of data.nodes) {
+      linkChild(parent.id, node.id);
       // Opening a drug reveals effects listed on its labels; opening an
       // effect reveals drugs, which the count does not track.
-      if (!isEffect) openedEffects.add(neighbor.id);
+      if (!isEffect) openedEffects.add(node.id);
     }
-    if (!isEffect) {
+    if (!isEffect && data.nodes.length) {
       effectCount.textContent = `${openedEffects.size} effects listed on labels across opened drugs`;
     }
     for (const edge of data.edges) {
+      const edgeId = `${edge.src}-${edge.dst}`;
+      if (cy.getElementById(edgeId).length) continue;
       cy.add({
         data: {
-          id: `${edge.src}-${edge.dst}`,
+          id: edgeId,
           source: edge.src,
           target: edge.dst,
           kind: edge.kind,
@@ -219,40 +374,96 @@ async function expandNode(node) {
         },
       });
     }
-    cy.layout({
-      name: "circle",
-      fit: true,
-      padding: 55,
-      avoidOverlap: true,
-      animate: false,
-    }).run();
-    setHeading(data.nodes.length ? (isEffect ? "Drugs listed for this condition" : "Effects listed on labels") : "");
+
+    const loadedCount = offset + data.nodes.length;
+    expandedState.set(parent.id, { offset: loadedCount, hasMore: data.has_more, placement });
+    const newIds = newNodes.map((neighbor) => neighbor.id);
+    if (data.has_more) {
+      const moreId = moreChipId(parent.id);
+      cy.add({ data: { id: moreId, label: "Show more", type: "more" }, position: positions[newNodes.length] });
+      cy.add({ data: { id: `${parent.id}-${moreId}`, source: parent.id, target: moreId, kind: "more" } });
+      linkChild(parent.id, moreId);
+      newIds.push(moreId);
+    }
+
+    const center = cy.getElementById(parent.id).position();
+    const radius = positions.length ? Math.hypot(positions[0].x - center.x, positions[0].y - center.y) : MIN_RING_RADIUS;
+    resolveCollisions(existingIds, newIds, radius);
+    fitView();
+
+    const totalShown = priorCount + newNodes.length;
     setMessage(
-      data.nodes.length
+      totalShown
         ? ""
         : (isEffect ? "No drugs are listed for this condition in this data." : "No effects are listed for this drug in this data."),
-      data.nodes.length === 0,
+      totalShown === 0,
     );
   } catch {
-    setHeading("");
     setMessage(isEffect ? "Drugs listed for this condition could not be loaded." : "Effects could not be loaded.", true);
   } finally {
     loadingNeighbors = false;
   }
 }
 
+// Collapsing hides a node's listing, then removes every node no longer
+// reachable from the searched drug through the expansions still open.
+// Reachability (not per-node parent counts) is required because the graph
+// has cycles: a drug can list an effect and also appear in that effect's
+// "drugs listed for this condition" (lisinopril and Hypertension), and
+// counting parents there either removes the tapped node itself or lets two
+// nodes keep each other on screen after everything above them is closed.
+function collapseNode(nodeId) {
+  for (const childId of childrenOf.get(nodeId) ?? []) parentsOf.get(childId)?.delete(nodeId);
+  childrenOf.set(nodeId, new Set());
+  expandedState.delete(nodeId);
+  cy.remove(cy.getElementById(nodeId).outgoers("edge"));
+  removeUnreachable();
+}
+
+function removeUnreachable() {
+  const reachable = new Set([rootId]);
+  const queue = [rootId];
+  while (queue.length) {
+    for (const childId of childrenOf.get(queue.pop()) ?? []) {
+      if (!reachable.has(childId)) {
+        reachable.add(childId);
+        queue.push(childId);
+      }
+    }
+  }
+  const orphans = cy.nodes().filter((node) => !reachable.has(node.id()));
+  orphans.forEach((node) => {
+    const id = node.id();
+    for (const childId of childrenOf.get(id) ?? []) parentsOf.get(childId)?.delete(id);
+    childrenOf.delete(id);
+    parentsOf.delete(id);
+    expandedState.delete(id);
+  });
+  cy.remove(orphans);
+}
+
 function handleNodeTap(event) {
   const node = event.target.data();
-  if (!selectedNode || node.id !== selectedNode.id) {
-    resetToNode({ id: node.id, label: node.label, type: node.type });
+  if (node.type === "more") {
+    const parentId = node.id.slice(0, -MORE_SUFFIX.length);
+    const parentData = cy.getElementById(parentId).data();
+    const state = expandedState.get(parentId);
+    loadNeighbors({ id: parentId, label: parentData.label, type: parentData.type }, state?.offset ?? 0);
+    return;
   }
-  expandNode(selectedNode);
+  if (expandedState.has(node.id)) {
+    collapseNode(node.id);
+    fitView();
+    return;
+  }
+  loadNeighbors({ id: node.id, label: node.label, type: node.type }, 0);
 }
 
 function showEdgeSource(event) {
+  const sourceName = event.target.data("src_name");
+  if (!sourceName) return; // the "show more" chip's connector edge has no source
   const container = graphElement.getBoundingClientRect();
   const position = event.renderedPosition ?? event.position;
-  const sourceName = event.target.data("src_name");
   const sourceUrl = SOURCE_LINKS[sourceName];
   tooltip.replaceChildren(document.createTextNode("Source: "));
   if (sourceUrl) {
@@ -274,7 +485,10 @@ function showEdgeSource(event) {
 cy = window.cytoscape({
   container: graphElement,
   elements: [],
-  minZoom: 0.25,
+  // A long effect list (e.g. pregabalin's ~300+, loaded via repeated "show
+  // more") grows the ring's radius a long way; minZoom must stay low enough
+  // that fit() can always show the whole thing rather than clipping it.
+  minZoom: 0.02,
   maxZoom: 2,
   style: [
     {
@@ -326,6 +540,21 @@ cy = window.cytoscape({
       },
     },
     {
+      selector: "node[type = 'more']",
+      style: {
+        shape: "round-rectangle",
+        "background-color": "#fff",
+        "border-color": "#9fb0a8",
+        "border-width": 1.5,
+        "border-style": "dashed",
+        color: "#3f4a45",
+        "font-size": 11,
+        width: 96,
+        height: 34,
+        padding: 4,
+      },
+    },
+    {
       selector: "edge",
       style: {
         width: "mapData(weight, 1, 100, 1, 3)",
@@ -337,6 +566,10 @@ cy = window.cytoscape({
     {
       selector: "edge[kind = 'condition']",
       style: { "line-style": "dashed" },
+    },
+    {
+      selector: "edge[kind = 'more']",
+      style: { "line-color": "#c7d1cb", "line-style": "dotted", width: 1 },
     },
     {
       selector: "edge:selected",
