@@ -35,6 +35,13 @@ describe("required credits are present (issue #13)", () => {
     expect(disclaimer).toContain("MED-RT");
   });
 
+  it("credits Cytoscape.js with its MIT licence, citation DOI, and a link back", () => {
+    expect(disclaimer).toContain("Cytoscape.js");
+    expect(disclaimer).toContain("Copyright (c) 2016-2026, The Cytoscape Consortium.");
+    expect(disclaimer).toContain("10.1093/bioinformatics/btv557");
+    expect(disclaimer).toContain("js.cytoscape.org");
+  });
+
   it("never claims or implies NLM endorsement, and never embeds an NLM logo image", () => {
     // The NLM terms prohibit using the NLM name/logo "in conjunction with
     // their applications" and require not implying endorsement. Mentioning
@@ -54,6 +61,12 @@ describe("data release version and build date are shown (issue #13)", () => {
   it("disclaimer.html has a data-currency note wired to data-info.js", () => {
     expect(disclaimer).toContain('id="data-currency-note"');
     expect(disclaimer).toContain('src="/data-info.js"');
+  });
+});
+
+describe("Cytoscape.js link-back near the graph (issue #25)", () => {
+  it("index.html links back to js.cytoscape.org", () => {
+    expect(index).toContain("https://js.cytoscape.org");
   });
 });
 
