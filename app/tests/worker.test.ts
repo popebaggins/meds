@@ -117,6 +117,25 @@ describe("GET /api/node/:id/neighbors", () => {
     expect(body.nodes).toHaveLength(50);
   });
 
+  it("reports has_more when a page does not reach the end, for show-more paging", async () => {
+    const response = await call(`/api/node/${encodeURIComponent(drugId)}/neighbors?limit=50`);
+    const body = await response.json() as { nodes: unknown[]; has_more: boolean };
+    expect(body.nodes).toHaveLength(50);
+    expect(body.has_more).toBe(true);
+  });
+
+  it("returns the next page with offset, and has_more false once exhausted", async () => {
+    const response = await call(`/api/node/${encodeURIComponent(drugId)}/neighbors?limit=50&offset=50`);
+    const body = await response.json() as { nodes: Array<{ id: string }>; has_more: boolean };
+    expect(body.nodes).toHaveLength(10);
+    expect(body.has_more).toBe(false);
+
+    const firstPage = await call(`/api/node/${encodeURIComponent(drugId)}/neighbors?limit=50&offset=0`);
+    const firstBody = await firstPage.json() as { nodes: Array<{ id: string }> };
+    const firstIds = new Set(firstBody.nodes.map((node) => node.id));
+    expect(body.nodes.every((node) => !firstIds.has(node.id))).toBe(true);
+  });
+
   it("returns a 304 for a matching ETag", async () => {
     const first = await call(`/api/node/${encodeURIComponent(drugId)}/neighbors?limit=3`);
     const etag = first.headers.get("ETag");

@@ -55,12 +55,14 @@ npx wrangler dev --local
 The local site is served by Wrangler. API routes:
 
 - `GET /api/search?q=metf` — drug name prefix suggestions, up to 10 results.
-- `GET /api/node/drug%3A6809/neighbors?limit=50` — effects listed for a drug, up to 50, ordered by label weight. Each edge includes a `boxed_warning` boolean.
+- `GET /api/node/drug%3A6809/neighbors?limit=50&offset=0` — effects listed for a drug, up to 50 per page, ordered by label weight. Each edge includes a `boxed_warning` boolean. `has_more` is `true` when another page exists; request it with `offset` set to the number already loaded (this backs the "Show more" control).
 - `GET /api/node/effect%3A10020772/neighbors?limit=50` — drugs listed for a condition (an effect node), up to 50, each edge sourced from MED-RT. Same endpoint as above; the response shape only depends on the node's own outgoing edges.
 - `GET /disclaimer` — full information-only disclaimer, including required data credits and the data-currency note.
 - `GET /data-info.json` — static asset with the OnSIDES release, build date, and graph size, used by the header version badge and the disclaimer's currency note.
 
 The first-visit banner is shown once per browser, can be dismissed, and is tracked in local storage. The footer disclaimer link remains available. The count is the number of distinct effects loaded across drugs opened during the current page visit; it is labelled as listed on labels, not how often.
+
+Expansion is cumulative: selecting an unopened node adds up to 50 of its neighbours in concentric rows around it (full rings for the searched drug, half-rings facing outward for anything deeper), "Show more" fills the next rows out, and selecting an opened node again collapses it, removing whatever is no longer connected to the searched drug. See `docs/adr/0001-deterministic-ring-placement.md` for why placement is deterministic and cose is not used.
 
 ## Test
 

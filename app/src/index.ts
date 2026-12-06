@@ -89,6 +89,9 @@ async function handleSearch(request: Request, env: Env, url: URL): Promise<Respo
 async function handleNeighbors(request: Request, env: Env, url: URL, id: string): Promise<Response> {
   const parsedLimit = Number.parseInt(url.searchParams.get("limit") ?? "50", 10);
   const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(50, parsedLimit)) : 50;
+  const parsedOffset = Number.parseInt(url.searchParams.get("offset") ?? "0", 10);
+  const offset = Number.isFinite(parsedOffset) ? Math.max(0, parsedOffset) : 0;
+  // Fetch one extra row to detect more pages without a second COUNT query.
   const result = await env.DB.prepare<NeighborRow>(`
     SELECT e.src, e.dst, e.kind, e.weight, e.src_name, e.boxed_warning,
            n.type AS neighbor_type, n.label AS neighbor_label
@@ -96,16 +99,19 @@ async function handleNeighbors(request: Request, env: Env, url: URL, id: string)
     JOIN nodes AS n ON n.id = e.dst
     WHERE e.src = ? AND e.kind IN ('effect', 'condition')
     ORDER BY e.weight DESC, n.label COLLATE NOCASE ASC, n.id ASC
-    LIMIT ?
-  `).bind(id, limit).all();
+    LIMIT ? OFFSET ?
+  `).bind(id, limit + 1, offset).all();
+
+  const hasMore = result.results.length > limit;
+  const page = hasMore ? result.results.slice(0, limit) : result.results;
 
   const body = {
-    nodes: result.results.map((row) => ({
+    nodes: page.map((row) => ({
       id: row.dst,
       type: row.neighbor_type,
       label: row.neighbor_label,
     })),
-    edges: result.results.map(({ src, dst, kind, weight, src_name, boxed_warning }) => ({
+    edges: page.map(({ src, dst, kind, weight, src_name, boxed_warning }) => ({
       src,
       dst,
       kind,
@@ -113,6 +119,7 @@ async function handleNeighbors(request: Request, env: Env, url: URL, id: string)
       src_name,
       boxed_warning: Boolean(boxed_warning),
     })),
+    has_more: hasMore,
   };
   return cachedJson(request, body);
 }
