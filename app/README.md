@@ -20,7 +20,8 @@ This writes:
 - `db/rxclass_cache/` (gitignored) — cached NLM RxClass `may_treat` responses, one per ingredient, fetched throttled under 10 requests/second. Only a cold cache is slow; re-running the build after the first time is instant.
 - `tests/fixtures.json` — a few well-known drug/effect pairs and weights, independently re-derivable from the raw CSVs, checked by `tests/fixtures.test.ts` against `db/seed.sql`.
 - `tests/condition_fixtures.json` — known matched and known-gap condition pairs (see "Condition edges" below), checked by `tests/condition-fixtures.test.ts` against `db/seed.sql`.
-- `public/data-info.json` — a public static asset (deployed alongside the rest of `public/`, not gitignored content) recording the OnSIDES release, build date, and graph size. Read client-side by `public/data-info.js` to show the version badge in the header and the data-currency note on `/disclaimer`.
+- `public/data-info.json` (gitignored) — a static asset, deployed with the rest of `public/`, recording the OnSIDES release, build date, and graph size. Read client-side by `public/data-info.js` to show the version badge in the header and the data-currency note on `/disclaimer`.
+- `public/stats.json` (gitignored) — static asset behind `/stats`: totals, the 20 drugs with the most distinct listed effects, and the distribution of listed effects per drug (quartiles and histogram, over drugs with at least one). Computed by `scripts/dataset_stats.py`. There is deliberately no "fewest" ranking: the low end is mostly drugs with little or no US label coverage, and a bottom list would read as "safest drugs".
 
 Effect edges include `boxed_warning=1` when at least one US OnSIDES label lists the effect in its `BW` (boxed-warning) section.
 
@@ -59,6 +60,8 @@ The local site is served by Wrangler. API routes:
 - `GET /api/node/effect%3A10020772/neighbors?limit=50` — drugs listed for a condition (an effect node), up to 50, each edge sourced from MED-RT. Same endpoint as above; the response shape only depends on the node's own outgoing edges.
 - `GET /disclaimer` — full information-only disclaimer, including required data credits and the data-currency note.
 - `GET /data-info.json` — static asset with the OnSIDES release, build date, and graph size, used by the header version badge and the disclaimer's currency note.
+- `GET /stats` — dataset stats page (reads `/stats.json`). Each ranked drug links to `/?drug=<id>`, which opens the graph with that drug expanded.
+- `GET /api/node/drug%3A6809` — `{ node: { id, type, label } }`, or `{ node: null }` for an unknown id. Used by the `?drug=` link so the label shown always comes from the data, never from the URL.
 
 The first-visit banner is shown once per browser, can be dismissed, and is tracked in local storage. The footer disclaimer link remains available. The count is the number of distinct effects loaded across drugs opened during the current page visit; it is labelled as listed on labels, not how often.
 

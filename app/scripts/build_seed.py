@@ -22,6 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from condition_matching import match_condition_edges, name_key
+from dataset_stats import distribution, top_drugs
 
 APP_DIR = Path(__file__).resolve().parents[1]
 DATA_RAW_DIR = APP_DIR.parent / "prototype" / "data-raw"
@@ -34,6 +35,7 @@ FIXTURES_PATH = APP_DIR / "tests" / "fixtures.json"
 CONDITION_FIXTURES_PATH = APP_DIR / "tests" / "condition_fixtures.json"
 RXCLASS_CACHE_DIR = APP_DIR / "db" / "rxclass_cache"
 DATA_INFO_PATH = APP_DIR / "public" / "data-info.json"
+STATS_PATH = APP_DIR / "public" / "stats.json"
 WRITES_PER_DAY = 100_000
 RXCLASS_RATE_SECONDS = 1 / 9.5  # stay under NLM's 10 requests/second guidance
 FALLBACK_ONSIDES_RELEASE = "3.1.1"  # used only if no onsides-v*.zip archive is found
@@ -496,16 +498,37 @@ def main() -> None:
     # date without a Worker round trip. Date-only (not time) since the
     # requirement is "shows when the data may be out of date", not an
     # exact build timestamp.
-    print("Writing data-info.json...")
+    print("Writing data-info.json and stats.json...")
+    onsides_release = detect_onsides_release()
+    build_date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     data_info = {
-        "onsides_release": detect_onsides_release(),
-        "build_date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "onsides_release": onsides_release,
+        "build_date": build_date,
         "drugs": len(ingredient_map),
         "effects": len(effect_ids),
         "effect_edges": total_edges,
         "condition_edges": len(condition_edges),
     }
     DATA_INFO_PATH.write_text(json.dumps(data_info, indent=2) + "\n", encoding="utf-8")
+
+    # Only on /stats, so kept out of data-info.json, which every page fetches.
+    effect_counts = {ing_id: len(effects) for ing_id, effects in ingredient_effects.items()}
+    stats = {
+        "onsides_release": onsides_release,
+        "build_date": build_date,
+        "totals": {
+            "drugs": len(ingredient_map),
+            "drugs_with_listed_effects": len(effect_counts),
+            "drugs_with_no_listed_effects": len(ingredient_map) - len(effect_counts),
+            "effects": len(effect_ids),
+            "effect_edges": total_edges,
+            "condition_edges": len(condition_edges),
+            "boxed_warning_edges": len(bw_flagged_pairs),
+        },
+        "top_drugs": top_drugs(effect_counts, ingredient_map),
+        "distribution": distribution(effect_counts),
+    }
+    STATS_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
     # Summary
     print()
@@ -516,6 +539,7 @@ def main() -> None:
     print(f"  Seed (local): {SEED_PATH} ({SEED_PATH.stat().st_size / 1024 / 1024:.1f} MB)")
     print(f"  Import (staged): {IMPORT_DIR} ({num_days} day file(s), manifest at {IMPORT_MANIFEST_PATH})")
     print(f"  Data info: {DATA_INFO_PATH}")
+    print(f"  Stats: {STATS_PATH}")
     print(f"  Test fixtures: {FIXTURES_PATH}, {CONDITION_FIXTURES_PATH}")
 
 

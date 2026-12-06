@@ -33,7 +33,14 @@ interface NeighborRow {
   neighbor_label: string;
 }
 
+interface NodeRow {
+  id: string;
+  type: "drug" | "effect";
+  label: string;
+}
+
 const CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
+const PAGES: Record<string, string> = { "/disclaimer": "/disclaimer.html", "/stats": "/stats.html" };
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -86,6 +93,11 @@ async function handleSearch(request: Request, env: Env, url: URL): Promise<Respo
   return cachedJson(request, { results: rows.results });
 }
 
+async function handleNode(request: Request, env: Env, id: string): Promise<Response> {
+  const result = await env.DB.prepare<NodeRow>("SELECT id, type, label FROM nodes WHERE id = ?").bind(id).all();
+  return cachedJson(request, { node: result.results[0] ?? null });
+}
+
 async function handleNeighbors(request: Request, env: Env, url: URL, id: string): Promise<Response> {
   const parsedLimit = Number.parseInt(url.searchParams.get("limit") ?? "50", 10);
   const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(50, parsedLimit)) : 50;
@@ -134,7 +146,7 @@ export default {
       return handleSearch(request, env, url);
     }
 
-    const nodeMatch = url.pathname.match(/^\/api\/node\/([^/]+)\/neighbors$/);
+    const nodeMatch = url.pathname.match(/^\/api\/node\/([^/]+)(\/neighbors)?$/);
     if (request.method === "GET" && nodeMatch) {
       let id: string;
       try {
@@ -142,12 +154,13 @@ export default {
       } catch {
         return json({ error: "Invalid node id" }, 400);
       }
-      return handleNeighbors(request, env, url, id);
+      return nodeMatch[2] ? handleNeighbors(request, env, url, id) : handleNode(request, env, id);
     }
 
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
-    if (request.method === "GET" && url.pathname === "/disclaimer") {
-      return env.ASSETS.fetch(new Request(new URL("/disclaimer.html", request.url), {
+    const page = PAGES[url.pathname];
+    if (request.method === "GET" && page) {
+      return env.ASSETS.fetch(new Request(new URL(page, request.url), {
         method: request.method,
         headers: request.headers,
       }));

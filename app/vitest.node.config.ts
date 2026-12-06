@@ -8,6 +8,8 @@ export default defineConfig({
       "tests/condition-matching.test.ts",
       "tests/condition-fixtures.test.ts",
       "tests/attribution.test.ts",
+      "tests/dataset-stats.test.ts",
+      "tests/stats.test.ts",
     ],
     environment: "node",
   },
