@@ -635,3 +635,24 @@ cy.on("mouseout", "edge", () => { tooltip.hidden = true; });
 cy.on("tap", (event) => {
   if (event.target === cy) tooltip.hidden = true;
 });
+
+// Opens /?drug=<id> (linked from /stats) with that drug expanded. The label
+// is looked up from the data, never taken from the URL, so a crafted link
+// can't put arbitrary text on screen; anything unknown leaves the normal
+// search prompt.
+async function openLinkedDrug() {
+  const id = new URLSearchParams(location.search).get("drug");
+  if (!id) return;
+  try {
+    const response = await fetch(`/api/node/${encodeURIComponent(id)}`);
+    if (!response.ok) return;
+    const { node } = await response.json();
+    if (node?.type !== "drug") return;
+    chooseDrug(node);
+    await loadNeighbors(node, 0);
+  } catch {
+    setMessage("Search for a drug to start.", true);
+  }
+}
+
+openLinkedDrug();

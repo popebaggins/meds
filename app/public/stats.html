@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Numbers about the drug and label data behind Meds graph.">
+    <meta name="theme-color" content="#f7f8f5">
+    <title>Dataset stats — Meds graph</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <a class="wordmark" href="/" aria-label="Meds graph home">meds<span>graph</span></a>
+        <span class="dataset-label">Information only</span>
+      </header>
+      <article class="disclaimer-copy stats-copy">
+        <p class="eyebrow">About this data</p>
+        <h1>Dataset stats</h1>
+        <p>These numbers describe the data behind this site: effects listed on US drug labels, not how often they occur. A long list partly reflects how many labels and products a drug appears on, since effects are pooled across all of them, including combination products. A count is not a measure of risk. Information only, not medical advice.</p>
+        <p id="stats-status" role="status">Loading stats…</p>
+
+        <section aria-labelledby="totals-heading" hidden>
+          <h2 id="totals-heading">In this data</h2>
+          <ul id="stats-totals" class="stats-totals"></ul>
+        </section>
+
+        <section aria-labelledby="top-heading" hidden>
+          <h2 id="top-heading">Drugs with the most effects listed on labels</h2>
+          <p>Select a drug to open it in the graph.</p>
+          <ol id="stats-top" class="stats-ranking"></ol>
+        </section>
+
+        <section aria-labelledby="distribution-heading" hidden>
+          <h2 id="distribution-heading">How many effects drugs list</h2>
+          <p id="stats-distribution-summary"></p>
+          <ul id="stats-histogram" class="histogram"></ul>
+          <p id="stats-none"></p>
+        </section>
+
+        <p id="stats-build" class="eyebrow"></p>
+      </article>
+      <footer class="page-footer">
+        <a href="/">Return to the graph</a>
+        <a href="/disclaimer">Full disclaimer</a>
+      </footer>
+    </main>
+    <script src="/stats.js" type="module"></script>
+  </body>
+</html>

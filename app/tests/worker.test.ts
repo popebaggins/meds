@@ -58,6 +58,27 @@ describe("static disclaimer route", () => {
     expect(response.status).toBe(200);
     await expect(response.text()).resolves.toBe("/disclaimer.html");
   });
+
+  it("serves the static stats page at /stats", async () => {
+    const response = await call("/stats");
+    expect(response.status).toBe(200);
+    await expect(response.text()).resolves.toBe("/stats.html");
+  });
+});
+
+describe("GET /api/node/:id", () => {
+  it("returns the node's id, type and label from the data, with an ETag", async () => {
+    const response = await call(`/api/node/${encodeURIComponent(drugId)}`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("ETag")).toBeTruthy();
+    await expect(response.json()).resolves.toEqual({ node: { id: drugId, type: "drug", label: "metformin" } });
+  });
+
+  it("returns null with 200 for an unknown id", async () => {
+    const response = await call("/api/node/drug%3Amissing");
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ node: null });
+  });
 });
 
 describe("GET /api/search", () => {
