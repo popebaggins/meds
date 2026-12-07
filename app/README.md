@@ -69,7 +69,7 @@ Expansion is cumulative: selecting an unopened node adds up to 50 of its neighbo
 
 ## Test
 
-The Vitest Worker pool runs the real Worker against its local D1 database, and a plain Node suite checks banned content, the condition-matching self-test (`scripts/test_condition_matching.py`), the required credits and version/date display (`tests/attribution.test.ts`), and (when `db/seed.sql` and `public/data-info.json` have been built) the known pairs in `tests/fixtures.json` and `tests/condition_fixtures.json` against the generated data:
+The Vitest Worker pool runs the real Worker against its local D1 database, and a plain Node suite checks banned content in both the static site (`public/*.html`, `public/*.js`, `src/*`) and the built database (every node label and edge `src_name`, in `tests/db-content-check.test.ts`), the condition-matching self-test (`scripts/test_condition_matching.py`), the required credits and version/date display (`tests/attribution.test.ts`), and (when `db/seed.sql` and `public/data-info.json` have been built) the known pairs in `tests/fixtures.json` and `tests/condition_fixtures.json` against the generated data:
 
 ```sh
 npm test
@@ -87,6 +87,7 @@ Apply the schema, then run the staged import. If the database was created before
 
 ```sh
 npm run seed:build
+npm test   # includes tests/db-content-check.test.ts — a non-OnSIDES source (#26/#29) must pass this before import
 npx wrangler d1 execute meds-graph --remote --file=db/schema.sql
 python3 scripts/import_staged.py
 ```

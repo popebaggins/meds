@@ -10,6 +10,7 @@ export default defineConfig({
       "tests/attribution.test.ts",
       "tests/dataset-stats.test.ts",
       "tests/stats.test.ts",
+      "tests/db-content-check.test.ts",
     ],
     environment: "node",
   },
